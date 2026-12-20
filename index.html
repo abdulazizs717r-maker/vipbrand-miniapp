@@ -1,1278 +1,683 @@
 <!DOCTYPE html>
 <html lang="uz">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-  <title>VIPBRAND UZ — Online Store</title>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>VIPBRAND UZ — Smart Boutique</title>
   <script src="https://telegram.org/js/telegram-web-app.js"></script>
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
   <style>
     :root {
-      --bg-light: #F8F9FA;
-      --surface-light: #FFFFFF;
-      --text-dark: #121214;
-      --text-muted: #6E7179;
-      --accent-gold: #C5A059;
-      --accent-gold-dark: #AA823B;
-      --accent-dark: #121214;
-      --border-color: #EAEAEE;
-      --badge-red: #E03E3E;
-      --card-radius: 16px;
-      --safe-bottom: env(safe-area-inset-bottom, 0px);
-    }
-
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-      -webkit-tap-highlight-color: transparent;
-    }
-
-    body {
-      background-color: var(--bg-light);
-      color: var(--text-dark);
-      overflow-x: hidden;
-      padding-bottom: calc(72px + var(--safe-bottom));
-    }
-
-    /* Top Premium Banner */
-    .vip-top-header {
-      background: linear-gradient(135deg, #0F1012 0%, #1A1C22 100%);
-      color: #FFFFFF;
-      padding: 16px 16px 12px 16px;
-      border-bottom: 2px solid var(--accent-gold);
-      position: sticky;
-      top: 0;
-      z-index: 100;
-    }
-
-    .brand-row {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 12px;
-    }
-
-    .brand-logo-title {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
-
-    .brand-badge {
-      background: linear-gradient(135deg, #D4AF37, #AA823B);
-      color: #000;
-      font-weight: 800;
-      font-size: 11px;
-      padding: 3px 7px;
-      border-radius: 6px;
-      letter-spacing: 0.8px;
-    }
-
-    .brand-name {
-      font-size: 19px;
-      font-weight: 800;
-      letter-spacing: 1.2px;
-      background: linear-gradient(90deg, #FFFFFF, #EAD196);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-    }
-
-    .header-tagline {
-      font-size: 11px;
-      color: #C5A059;
-      font-weight: 500;
-      opacity: 0.9;
-    }
-
-    /* Search Bar */
-    .search-container {
-      position: relative;
-      margin-bottom: 4px;
-    }
-
-    .search-input {
-      width: 100%;
-      background: rgba(255, 255, 255, 0.08);
-      border: 1px solid rgba(255, 255, 255, 0.15);
-      border-radius: 12px;
-      padding: 11px 14px 11px 40px;
-      color: #FFF;
-      font-size: 14px;
-      outline: none;
-      transition: all 0.2s ease;
-    }
-
-    .search-input:focus {
-      border-color: var(--accent-gold);
-      background: rgba(255, 255, 255, 0.12);
-    }
-
-    .search-icon {
-      position: absolute;
-      left: 14px;
-      top: 50%;
-      transform: translateY(-50%);
-      color: #A0A5B0;
-      font-size: 14px;
-    }
-
-    /* Promo Banner */
-    .promo-banner {
-      margin: 16px;
-      background: linear-gradient(135deg, #1C1D24 0%, #2D3039 100%);
-      border-radius: 16px;
-      padding: 16px;
-      color: #FFFFFF;
-      position: relative;
-      overflow: hidden;
-      border: 1px solid rgba(197, 160, 89, 0.25);
-    }
-
-    .promo-banner::after {
-      content: '';
-      position: absolute;
-      right: -20px;
-      bottom: -20px;
-      width: 120px;
-      height: 120px;
-      background: radial-gradient(circle, rgba(197,160,89,0.2) 0%, transparent 70%);
-      pointer-events: none;
-    }
-
-    .promo-tag {
-      background: rgba(197, 160, 89, 0.15);
-      border: 1px solid var(--accent-gold);
-      color: var(--accent-gold);
-      font-size: 10px;
-      font-weight: 700;
-      padding: 3px 8px;
-      border-radius: 20px;
-      display: inline-block;
-      margin-bottom: 8px;
-      letter-spacing: 0.5px;
-    }
-
-    .promo-title {
-      font-size: 18px;
-      font-weight: 800;
-      margin-bottom: 4px;
-    }
-
-    .promo-desc {
-      font-size: 12px;
-      color: #B5B9C4;
-    }
-
-    /* Category Chips */
-    .categories-scroller {
-      display: flex;
-      gap: 8px;
-      overflow-x: auto;
-      padding: 4px 16px 12px 16px;
-      scroll-behavior: smooth;
-    }
-
-    .categories-scroller::-webkit-scrollbar {
-      display: none;
-    }
-
-    .cat-chip {
-      white-space: nowrap;
-      padding: 9px 16px;
-      background: var(--surface-light);
-      border: 1px solid var(--border-color);
-      border-radius: 24px;
-      font-size: 13px;
-      font-weight: 600;
-      color: var(--text-dark);
-      cursor: pointer;
-      transition: all 0.2s ease;
-      display: flex;
-      align-items: center;
-      gap: 6px;
-    }
-
-    .cat-chip.active {
-      background: var(--accent-dark);
-      color: #FFFFFF;
-      border-color: var(--accent-dark);
-    }
-
-    /* Products Grid */
-    .section-title {
-      font-size: 18px;
-      font-weight: 800;
-      padding: 4px 16px 12px 16px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-    }
-
-    .items-count {
-      font-size: 12px;
-      color: var(--text-muted);
-      font-weight: 500;
-    }
-
-    .products-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 12px;
-      padding: 0 16px 20px 16px;
-    }
-
-    .product-card {
-      background: var(--surface-light);
-      border-radius: var(--card-radius);
-      overflow: hidden;
-      border: 1px solid var(--border-color);
-      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.02);
-      display: flex;
-      flex-direction: column;
-      position: relative;
-    }
-
-    .card-badge {
-      position: absolute;
-      top: 10px;
-      left: 10px;
-      background: rgba(18, 18, 20, 0.85);
-      backdrop-filter: blur(4px);
-      color: #FFFFFF;
-      font-size: 9px;
-      font-weight: 700;
-      padding: 4px 8px;
-      border-radius: 6px;
-      z-index: 2;
-    }
-
-    .stock-badge {
-      position: absolute;
-      top: 10px;
-      right: 10px;
-      background: rgba(224, 62, 62, 0.9);
-      color: #FFFFFF;
-      font-size: 9px;
-      font-weight: 700;
-      padding: 4px 8px;
-      border-radius: 6px;
-      z-index: 2;
-    }
-
-    .product-img-wrapper {
-      position: relative;
-      width: 100%;
-      padding-top: 125%;
-      background: #F0F2F5;
-      overflow: hidden;
-    }
-
-    .product-img {
-      position: absolute;
-      top: 0;
-      left: 0;
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      transition: transform 0.4s ease;
-    }
-
-    .product-card:hover .product-img {
-      transform: scale(1.04);
-    }
-
-    .product-info {
-      padding: 12px;
-      display: flex;
-      flex-direction: column;
-      flex-grow: 1;
-    }
-
-    .prod-category {
-      font-size: 10px;
-      text-transform: uppercase;
-      color: var(--accent-gold);
-      font-weight: 700;
-      letter-spacing: 0.5px;
-      margin-bottom: 4px;
-    }
-
-    .prod-title {
-      font-size: 13px;
-      font-weight: 700;
-      color: var(--text-dark);
-      line-height: 1.3;
-      margin-bottom: 6px;
-      min-height: 34px;
-      display: -webkit-box;
-      -webkit-line-clamp: 2;
-      -webkit-box-orient: vertical;
-      overflow: hidden;
-    }
-
-    .prod-price {
-      font-size: 14px;
-      font-weight: 800;
-      color: var(--accent-dark);
-      margin-bottom: 10px;
-    }
-
-    .size-selector {
-      display: flex;
-      gap: 4px;
-      margin-bottom: 10px;
-    }
-
-    .size-btn {
-      flex: 1;
-      font-size: 10px;
-      font-weight: 700;
-      padding: 5px 0;
-      border: 1px solid var(--border-color);
-      border-radius: 6px;
-      background: var(--bg-light);
-      color: var(--text-dark);
-      cursor: pointer;
-      text-align: center;
-    }
-
-    .size-btn.active {
-      background: var(--accent-dark);
-      color: #FFF;
-      border-color: var(--accent-dark);
-    }
-
-    .action-btn-row {
-      display: flex;
-      gap: 6px;
-    }
-
-    .btn-buy {
-      flex: 1;
-      background: var(--accent-dark);
-      color: #FFFFFF;
-      border: none;
-      border-radius: 10px;
-      padding: 8px 6px;
-      font-size: 12px;
-      font-weight: 700;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 4px;
-      cursor: pointer;
-      transition: background 0.2s;
-    }
-
-    .btn-buy:active {
-      background: #252830;
-    }
-
-    .btn-fit-quick {
-      background: #F1EAD8;
-      color: var(--accent-gold-dark);
-      border: 1px solid #E5D5B3;
-      border-radius: 10px;
-      width: 32px;
-      height: 32px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      cursor: pointer;
-    }
-
-    /* Bottom Navigation */
-    .bottom-nav {
-      position: fixed;
-      bottom: 0;
-      left: 0;
-      right: 0;
-      height: calc(64px + var(--safe-bottom));
-      background: #0F1012;
-      border-top: 1px solid rgba(197, 160, 89, 0.3);
-      display: flex;
-      justify-content: space-around;
-      align-items: center;
-      padding-bottom: var(--safe-bottom);
-      z-index: 200;
-      box-shadow: 0 -4px 20px rgba(0,0,0,0.2);
-    }
-
-    .nav-item {
-      flex: 1;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      color: #8E929C;
-      font-size: 10px;
-      font-weight: 600;
-      text-decoration: none;
-      cursor: pointer;
-      position: relative;
-      height: 100%;
-    }
-
-    .nav-item i {
-      font-size: 18px;
-      margin-bottom: 4px;
-      transition: transform 0.2s;
-    }
-
-    .nav-item.active {
-      color: var(--accent-gold);
-    }
-
-    .nav-item.active i {
-      transform: translateY(-2px);
-    }
-
-    .nav-badge {
-      position: absolute;
-      top: 6px;
-      right: 22%;
-      background: var(--badge-red);
-      color: #FFFFFF;
-      font-size: 9px;
-      font-weight: 700;
-      padding: 1px 5px;
-      border-radius: 10px;
-      min-width: 14px;
-      text-align: center;
-    }
-
-    /* Screen Sections */
-    .app-screen {
-      display: none;
-      animation: fadeIn 0.25s ease-out;
-    }
-
-    .app-screen.active {
-      display: block;
-    }
-
-    @keyframes fadeIn {
-      from { opacity: 0; transform: translateY(4px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-
-    /* View: Cart Screen */
-    .cart-screen {
-      padding: 16px;
-    }
-
-    .empty-state {
-      text-align: center;
-      padding: 40px 20px;
-      color: var(--text-muted);
-    }
-
-    .empty-state i {
-      font-size: 48px;
-      color: #D1D5DB;
-      margin-bottom: 12px;
-    }
-
-    .cart-item {
-      background: var(--surface-light);
-      border-radius: 12px;
-      padding: 12px;
-      margin-bottom: 10px;
-      display: flex;
-      gap: 12px;
-      border: 1px solid var(--border-color);
-    }
-
-    .cart-item-img {
-      width: 60px;
-      height: 75px;
-      object-fit: cover;
-      border-radius: 8px;
-    }
-
-    .cart-item-details {
-      flex: 1;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-    }
-
-    .cart-item-title {
-      font-size: 13px;
-      font-weight: 700;
-    }
-
-    .cart-item-meta {
-      font-size: 11px;
-      color: var(--text-muted);
-    }
-
-    .cart-item-price {
-      font-size: 13px;
-      font-weight: 800;
-      color: var(--accent-dark);
-    }
-
-    .cart-remove {
-      color: #E03E3E;
-      background: none;
-      border: none;
-      font-size: 14px;
-      cursor: pointer;
-    }
-
-    .cart-summary {
-      background: var(--surface-light);
-      border-radius: 12px;
-      padding: 16px;
-      margin-top: 20px;
-      border: 1px solid var(--border-color);
-    }
-
-    .summary-row {
-      display: flex;
-      justify-content: space-between;
-      margin-bottom: 8px;
-      font-size: 13px;
-    }
-
-    .summary-total {
-      font-size: 16px;
-      font-weight: 800;
-      border-top: 1px solid var(--border-color);
-      padding-top: 10px;
-      margin-top: 8px;
-    }
-
-    /* Form Booking */
-    .booking-form {
-      background: var(--surface-light);
-      border-radius: 16px;
-      padding: 16px;
-      margin-top: 16px;
-      border: 1px solid var(--border-color);
-    }
-
-    .form-group {
-      margin-bottom: 12px;
-    }
-
-    .form-label {
-      font-size: 11px;
-      font-weight: 700;
-      color: var(--text-dark);
-      margin-bottom: 6px;
-      display: block;
-    }
-
-    .form-input {
-      width: 100%;
-      padding: 10px 12px;
-      border: 1px solid var(--border-color);
-      border-radius: 8px;
-      font-size: 13px;
-      outline: none;
-    }
-
-    .btn-submit {
-      width: 100%;
-      background: var(--accent-dark);
-      color: #FFF;
-      border: none;
-      border-radius: 12px;
-      padding: 13px;
-      font-size: 14px;
-      font-weight: 700;
-      cursor: pointer;
-      margin-top: 8px;
-    }
-
-    /* View: Virtual Fit */
-    .fit-screen {
-      padding: 16px;
-    }
-
-    .mannequin-container {
-      background: linear-gradient(180deg, #16181D 0%, #20242B 100%);
-      border-radius: 20px;
-      padding: 20px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      position: relative;
-      border: 1px solid rgba(197, 160, 89, 0.2);
-      margin-bottom: 16px;
-    }
-
-    .mannequin-wrapper {
-      height: 240px;
-      width: 140px;
-      position: relative;
-      display: flex;
-      justify-content: center;
-      align-items: flex-end;
-    }
-
-    .fit-controls {
-      width: 100%;
-      margin-top: 16px;
-      background: rgba(255, 255, 255, 0.05);
-      padding: 12px;
-      border-radius: 12px;
-    }
-
-    .control-label {
-      font-size: 12px;
-      color: #C5A059;
-      font-weight: 600;
-      margin-bottom: 4px;
-      display: flex;
-      justify-content: space-between;
-    }
-
-    .fit-slider {
-      width: 100%;
-      accent-color: var(--accent-gold);
-    }
-
-    .fit-suggestion {
-      background: #FFF9EB;
-      border: 1px solid #F1E2C3;
-      padding: 10px;
-      border-radius: 8px;
-      font-size: 11px;
-      color: #785A1D;
-      font-weight: 600;
-      margin-top: 10px;
-      text-align: center;
-    }
-
-    /* Admin Panel */
-    .admin-screen {
-      padding: 16px;
-    }
-
-    .admin-auth {
-      background: var(--surface-light);
-      border-radius: 16px;
-      padding: 24px;
-      border: 1px solid var(--border-color);
-      text-align: center;
-    }
-
-    /* Toast Notification */
-    .toast {
-      position: fixed;
-      top: 20px;
-      left: 50%;
-      transform: translateX(-50%) translateY(-20px);
-      background: rgba(18, 18, 20, 0.95);
-      color: #FFF;
-      padding: 10px 20px;
-      border-radius: 30px;
-      font-size: 12px;
-      font-weight: 600;
-      z-index: 1000;
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      opacity: 0;
-      transition: all 0.3s ease;
-      pointer-events: none;
-      box-shadow: 0 4px 16px rgba(0,0,0,0.15);
-      border: 1px solid rgba(197, 160, 89, 0.4);
-    }
-
-    .toast.show {
-      opacity: 1;
-      transform: translateX(-50%) translateY(0);
-    }
+      --bg: #F6F7F9;
+      --surface: #FFFFFF;
+      --ink: #111216;
+      --muted: #666C76;
+      --gold: #C6A15B;
+      --gold-soft: #F7F1E3;
+      --line: #E6E8EE;
+      --danger: #D9383A;
+      --safe: env(safe-area-inset-bottom, 0px);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; -webkit-tap-highlight-color: transparent; }
+    body { background: var(--bg); color: var(--ink); padding-bottom: calc(76px + var(--safe)); }
+
+    .header { position: sticky; top: 0; z-index: 60; background: #0E1014; color: #FFF; padding: 14px 16px 12px; border-bottom: 1.5px solid rgba(198,161,91,0.55); }
+    .header-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 10px; }
+    .brand { display: flex; align-items: center; gap: 10px; }
+    .tag { background: linear-gradient(135deg, #E5C67B, #A47E35); color: #0E1014; font-weight: 800; font-size: 11px; padding: 3px 8px; border-radius: 6px; }
+    .title-main { font-size: 18px; font-weight: 800; letter-spacing: 0.8px; }
+    .sub-main { font-size: 11px; color: var(--gold); }
+    .lang-bar { display: flex; gap: 4px; }
+    .lang-btn { border: 1px solid rgba(255,255,255,0.2); background: rgba(255,255,255,0.06); color: #D0D5DD; padding: 5px 8px; border-radius: 8px; font-size: 10px; font-weight: 700; cursor: pointer; }
+    .lang-btn.active { background: var(--gold); color: #0E1014; border-color: var(--gold); }
+
+    .search { position: relative; }
+    .search i { position: absolute; left: 12px; top: 50%; transform: translateY(-50%); color: #9AA0AC; font-size: 13px; }
+    .search input { width: 100%; background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.16); color: #FFF; border-radius: 12px; padding: 10px 12px 10px 36px; font-size: 13px; outline: none; }
+    .search input:focus { border-color: var(--gold); }
+
+    .screen { display: none; padding: 14px 16px 24px; }
+    .screen.active { display: block; }
+
+    .hero { background: linear-gradient(135deg, #0E1014, #222631); color: #FFF; border-radius: 18px; padding: 16px; border: 1px solid rgba(198,161,91,0.4); margin-bottom: 14px; }
+    .hero small { color: var(--gold); font-weight: 700; font-size: 10px; letter-spacing: 0.8px; text-transform: uppercase; }
+    .hero h2 { font-size: 19px; margin: 4px 0; }
+    .hero p { font-size: 12px; color: #C5CAD4; }
+
+    .chips { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 12px; }
+    .chips::-webkit-scrollbar { display: none; }
+    .chip { border: 1px solid var(--line); background: var(--surface); color: var(--ink); padding: 8px 14px; border-radius: 999px; font-size: 12px; font-weight: 600; white-space: nowrap; cursor: pointer; }
+    .chip.active { background: var(--ink); color: #FFF; border-color: var(--ink); }
+
+    .grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+    .card { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; overflow: hidden; display: flex; flex-direction: column; position: relative; }
+    .badge { position: absolute; top: 8px; left: 8px; z-index: 2; background: rgba(14,16,20,0.86); color: #FFF; font-size: 10px; font-weight: 700; padding: 3px 8px; border-radius: 6px; }
+    .badge.low { left: auto; right: 8px; background: rgba(217,56,58,0.92); }
+    .fav-btn { position: absolute; bottom: 8px; right: 8px; width: 32px; height: 32px; border-radius: 50%; border: none; background: rgba(255,255,255,0.92); color: var(--ink); cursor: pointer; display: grid; place-items: center; }
+    .fav-btn.active { color: var(--danger); }
+    .thumb { position: relative; width: 100%; aspect-ratio: 4/5; background: #ECEEF2; overflow: hidden; }
+    .thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .card-body { padding: 10px; display: flex; flex-direction: column; gap: 6px; flex: 1; }
+    .cat { font-size: 10px; font-weight: 700; color: #9A7734; text-transform: uppercase; }
+    .p-title { font-size: 13px; font-weight: 700; line-height: 1.25; min-height: 32px; }
+    .price { font-size: 13px; font-weight: 800; }
+    .sizes { display: flex; gap: 4px; }
+    .sz { flex: 1; border: 1px solid var(--line); background: var(--bg); border-radius: 6px; padding: 4px 0; font-size: 10px; font-weight: 700; cursor: pointer; }
+    .sz.active { background: var(--ink); color: #FFF; border-color: var(--ink); }
+    .row-actions { display: flex; gap: 6px; margin-top: auto; }
+    .btn { flex: 1; border: none; border-radius: 10px; padding: 8px; font-size: 12px; font-weight: 700; cursor: pointer; background: var(--ink); color: #FFF; }
+    .btn.gold { background: var(--gold); color: #111216; }
+    .btn.ghost { background: var(--surface); color: var(--ink); border: 1px solid var(--line); }
+    .cmp-btn { width: 34px; border-radius: 10px; border: 1px solid var(--line); background: var(--bg); color: var(--ink); cursor: pointer; }
+    .cmp-btn.active { background: var(--gold-soft); border-color: var(--gold); color: #8A6724; }
+
+    .panel { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 14px; margin-bottom: 12px; }
+    .seg { display: flex; gap: 6px; margin: 10px 0; }
+    .seg button { flex: 1; padding: 9px; border-radius: 10px; border: 1px solid var(--line); background: var(--bg); font-size: 12px; font-weight: 700; cursor: pointer; }
+    .seg button.active { background: #0E1014; color: var(--gold); border-color: #0E1014; }
+    .fit-box { background: var(--gold-soft); border: 1px solid #E5D4AE; border-radius: 12px; padding: 12px; font-size: 12px; margin-top: 10px; }
+    .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .field { margin-bottom: 10px; }
+    .field label { display: block; font-size: 11px; font-weight: 700; margin-bottom: 4px; }
+    .field input, .field select { width: 100%; border: 1px solid var(--line); border-radius: 10px; padding: 10px; font-size: 13px; background: #FFF; }
+
+    .cart-row { display: flex; gap: 10px; align-items: center; padding: 8px 0; border-bottom: 1px solid var(--line); }
+    .cart-row:last-child { border-bottom: none; }
+    .cart-row img { width: 52px; height: 64px; object-fit: cover; border-radius: 8px; }
+    .pass-card { background: #0E1014; color: #FFF; border: 1px solid rgba(198,161,91,0.55); border-radius: 16px; padding: 14px; margin-top: 12px; }
+
+    .compare-bar { position: fixed; bottom: calc(70px + var(--safe)); left: 16px; right: 16px; z-index: 90; background: #0E1014; color: #FFF; border: 1px solid rgba(198,161,91,0.55); border-radius: 14px; padding: 10px 12px; display: none; justify-content: space-between; align-items: center; gap: 10px; }
+    .compare-bar.show { display: flex; }
+
+    .profile-head { display: flex; align-items: center; gap: 12px; cursor: pointer; user-select: none; }
+    .avatar { width: 48px; height: 48px; border-radius: 50%; background: #0E1014; color: var(--gold); display: grid; place-items: center; font-weight: 800; }
+
+    .modal { display: none; position: fixed; inset: 0; z-index: 220; background: rgba(0,0,0,0.65); align-items: center; justify-content: center; padding: 16px; }
+    .modal.open { display: flex; }
+    .modal-box { width: 100%; max-width: 420px; background: var(--surface); border-radius: 18px; padding: 18px; max-height: 85vh; overflow-y: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 12px; }
+    th, td { border-bottom: 1px solid var(--line); padding: 8px 6px; text-align: left; }
+
+    .nav { position: fixed; bottom: 0; left: 0; right: 0; height: calc(64px + var(--safe)); padding-bottom: var(--safe); background: #0E1014; border-top: 1px solid rgba(198,161,91,0.35); display: flex; z-index: 100; }
+    .nav button { flex: 1; background: none; border: none; color: #8D93A0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; font-size: 10px; font-weight: 600; cursor: pointer; position: relative; }
+    .nav button.active { color: var(--gold); }
+    .nav .dot { position: absolute; top: 6px; right: 22%; background: var(--danger); color: #FFF; font-size: 9px; padding: 1px 5px; border-radius: 99px; display: none; }
+
+    .toast { position: fixed; top: 16px; left: 50%; transform: translateX(-50%) translateY(-80px); background: #0E1014; color: #FFF; border: 1px solid rgba(198,161,91,0.5); padding: 10px 16px; border-radius: 999px; font-size: 12px; font-weight: 600; z-index: 300; transition: transform 0.25s ease; }
+    .toast.show { transform: translateX(-50%) translateY(0); }
   </style>
 </head>
 <body>
-
-  <!-- Top Premium Header -->
-  <header class="vip-top-header">
-    <div class="brand-row">
-      <div class="brand-logo-title">
-        <span class="brand-badge">VIP</span>
+  <header class="header">
+    <div class="header-top">
+      <div class="brand">
+        <span class="tag">VIP</span>
         <div>
-          <h1 class="brand-name">VIPBRAND UZ</h1>
-          <span class="header-tagline">Premium Style & Virtual Fitting</span>
+          <div class="title-main">VIPBRAND UZ</div>
+          <div class="sub-main" id="subMain"></div>
         </div>
       </div>
-      <div style="font-size: 18px; color: #C5A059;"><i class="fa-solid fa-crown"></i></div>
+      <div class="lang-bar">
+        <button class="lang-btn active" data-lang="uz" onclick="setLang('uz')">UZ</button>
+        <button class="lang-btn" data-lang="ru" onclick="setLang('ru')">RU</button>
+        <button class="lang-btn" data-lang="en" onclick="setLang('en')">EN</button>
+      </div>
     </div>
-    <div class="search-container">
-      <i class="fa-solid fa-magnifying-glass search-icon"></i>
-      <input type="text" id="searchInput" class="search-input" placeholder="Mahsulotlarni qidirish...">
+    <div class="search">
+      <i class="fa-solid fa-magnifying-glass"></i>
+      <input id="searchInput" type="text" />
     </div>
   </header>
 
-  <!-- Main Store View -->
-  <main id="screen-store" class="app-screen active">
-    <!-- Promo Banner -->
-    <div class="promo-banner">
-      <span class="promo-tag"><i class="fa-solid fa-star"></i> YANGI KOLLEKSIYA</span>
-      <h2 class="promo-title">Qish & Bahor 2026/27</h2>
-      <p class="promo-desc">Eksklyuziv modellar va 3D virtual o‘lcham tanlash imkoniyati</p>
+  <section id="tab-home" class="screen active">
+    <div class="hero">
+      <small id="heroSmall"></small>
+      <h2 id="heroTitle"></h2>
+      <p id="heroDesc"></p>
+    </div>
+    <div id="homeGrid" class="grid"></div>
+  </section>
+
+  <section id="tab-catalog" class="screen">
+    <div class="chips" id="chipsBar"></div>
+    <div id="catalogGrid" class="grid"></div>
+  </section>
+
+  <section id="tab-outfit" class="screen">
+    <div class="panel">
+      <div style="font-weight:800;font-size:15px;" id="aiTitle"></div>
+      <div style="font-size:12px;color:var(--muted);margin-top:2px;" id="aiDesc"></div>
+      <div class="seg" id="vibeSeg">
+        <button class="active" data-vibe="vip" onclick="setVibe('vip')" id="vibeVip"></button>
+        <button data-vibe="office" onclick="setVibe('office')" id="vibeOffice"></button>
+        <button data-vibe="street" onclick="setVibe('street')" id="vibeStreet"></button>
+      </div>
+      <div id="bundleList"></div>
+      <button class="btn gold" style="width:100%;padding:11px;margin-top:10px;" onclick="addBundleToCart()" id="addBundleBtn"></button>
     </div>
 
-    <!-- Categories -->
-    <div class="categories-scroller">
-      <button class="cat-chip active" onclick="filterCategory('Barchasi')"><i class="fa-solid fa-layer-group"></i> Barchasi</button>
-      <button class="cat-chip" onclick="filterCategory('Ustki kiyim')"><i class="fa-solid fa-shirt"></i> Ustki kiyim</button>
-      <button class="cat-chip" onclick="filterCategory('Shim')"><i class="fa-solid fa-person-walking"></i> Shimlar</button>
-      <button class="cat-chip" onclick="filterCategory('Oyoq kiyim')"><i class="fa-solid fa-shoe-prints"></i> Oyoq kiyim</button>
-      <button class="cat-chip" onclick="filterCategory('Aksessuar')"><i class="fa-solid fa-bag-shopping"></i> Aksessuarlar</button>
+    <div class="panel">
+      <div style="font-weight:800;font-size:15px;margin-bottom:10px;" id="calcTitle"></div>
+      <div class="grid2">
+        <div class="field"><label id="lblH"></label><input id="calcH" type="number" value="178" min="145" max="210" oninput="calcSize()" /></div>
+        <div class="field"><label id="lblW"></label><input id="calcW" type="number" value="74" min="40" max="140" oninput="calcSize()" /></div>
+      </div>
+      <div class="field">
+        <label id="lblFit"></label>
+        <select id="calcFit" onchange="calcSize()">
+          <option value="slim">Slim</option>
+          <option value="regular" selected>Regular</option>
+          <option value="oversize">Oversize</option>
+        </select>
+      </div>
+      <div class="fit-box" id="calcResult"></div>
     </div>
+  </section>
 
-    <div class="section-title">
-      <span>Katalog</span>
-      <span class="items-count" id="items-count">12 mahsulot</span>
+  <section id="tab-cart" class="screen">
+    <div class="panel" id="cartList"></div>
+    <div class="panel" id="checkoutPanel" style="display:none;">
+      <div style="display:flex;justify-content:space-between;font-weight:800;margin-bottom:12px;">
+        <span id="lblTotal"></span><span id="cartTotal"></span>
+      </div>
+      <div class="field"><label id="lblName"></label><input id="bName" type="text" /></div>
+      <div class="field"><label id="lblPhone"></label><input id="bPhone" type="tel" placeholder="+998 90 000 00 00" /></div>
+      <div class="field"><label id="lblTime"></label><input id="bTime" type="datetime-local" /></div>
+      <button class="btn" style="width:100%;padding:12px;" onclick="createPass()" id="createPassBtn"></button>
     </div>
+    <div id="passBox"></div>
+  </section>
 
-    <!-- Products Grid -->
-    <div class="products-grid" id="productsContainer"></div>
-  </main>
-
-  <!-- Cart View -->
-  <main id="screen-cart" class="app-screen">
-    <div class="section-title"><span>Savat</span></div>
-    <div class="cart-screen">
-      <div id="cartList"></div>
-      <div id="cartSummarySection" style="display: none;">
-        <div class="cart-summary">
-          <div class="summary-row">
-            <span>Mahsulotlar soni:</span>
-            <span id="summaryCount">0 ta</span>
-          </div>
-          <div class="summary-row summary-total">
-            <span>Umumiy summa:</span>
-            <span id="summaryTotal">0 so‘m</span>
-          </div>
-        </div>
-
-        <!-- Booking Form -->
-        <div class="booking-form">
-          <h3 style="font-size: 14px; font-weight: 700; margin-bottom: 12px;"><i class="fa-solid fa-calendar-check"></i> Bron qilish</h3>
-          <div class="form-group">
-            <label class="form-label">Ismingiz</label>
-            <input type="text" id="bName" class="form-input" placeholder="Ism familiya">
-          </div>
-          <div class="form-group">
-            <label class="form-label">Telefon raqamingiz</label>
-            <input type="tel" id="bPhone" class="form-input" placeholder="+998 90 123 45 67">
-          </div>
-          <div class="form-group">
-            <label class="form-label">Do‘konga borish vaqti</label>
-            <input type="datetime-local" id="bTime" class="form-input">
-          </div>
-          <button class="btn-submit" onclick="submitBooking()"><i class="fa-solid fa-check"></i> Buyurtmani tasdiqlash</button>
+  <section id="tab-profile" class="screen">
+    <div class="panel">
+      <div class="profile-head" onclick="secretTap()">
+        <div class="avatar">VB</div>
+        <div>
+          <div style="font-weight:800;" id="tgName">VIP Mijoz</div>
+          <div style="font-size:12px;color:var(--muted);" id="profileSub"></div>
         </div>
       </div>
     </div>
-  </main>
-
-  <!-- Virtual Fit View -->
-  <main id="screen-fit" class="app-screen">
-    <div class="section-title"><span>Virtual Fit & Maneken</span></div>
-    <div class="fit-screen">
-      <div class="mannequin-container">
-        <div class="mannequin-wrapper">
-          <svg id="mannequinSvg" width="120" height="230" viewBox="0 0 120 230">
-            <!-- Head -->
-            <circle cx="60" cy="32" r="14" fill="#E8C39E" />
-            <ellipse cx="60" cy="23" rx="15" ry="6" fill="#1C1D24" />
-            <!-- Neck -->
-            <rect x="56" y="44" width="8" height="10" fill="#D9B28D" />
-            <!-- Body / Top -->
-            <path id="coatBody" d="M38 54 L82 54 L86 135 L34 135 Z" fill="#2D3039" />
-            <path d="M45 54 L60 84 L75 54 Z" fill="#1C1D24" />
-            <polygon points="56,76 64,76 60,94" fill="#C5A059" />
-            <!-- Sleeves -->
-            <rect id="sleeveL" x="25" y="54" width="12" height="75" rx="4" fill="#262830" />
-            <rect id="sleeveR" x="83" y="54" width="12" height="75" rx="4" fill="#262830" />
-            <!-- Hands -->
-            <circle cx="31" cy="133" r="5" fill="#E8C39E" />
-            <circle cx="89" cy="133" r="5" fill="#E8C39E" />
-            <!-- Pants -->
-            <path id="pantL" d="M38 135 L58 135 L56 210 L39 210 Z" fill="#1A1C22" />
-            <path id="pantR" d="M62 135 L82 135 L81 210 L64 210 Z" fill="#1A1C22" />
-            <!-- Shoes -->
-            <rect id="shoeL" x="35" y="210" width="22" height="9" rx="3" fill="#111" />
-            <rect id="shoeR" x="63" y="210" width="22" height="9" rx="3" fill="#111" />
-          </svg>
-        </div>
-
-        <div class="fit-controls">
-          <div class="control-label">
-            <span>Bo‘yingiz (sm)</span>
-            <span id="heightLabel">175 sm</span>
-          </div>
-          <input type="range" id="heightSlider" class="fit-slider" min="150" max="210" value="175" oninput="syncMannequin()">
-
-          <div class="control-label" style="margin-top: 12px;">
-            <span>Gvda / O‘lcham</span>
-            <span id="sizeFitLabel">M (o‘rta)</span>
-          </div>
-          <select id="sizeSelect" class="form-input" style="background: rgba(255,255,255,0.08); color:#FFF; border:1px solid rgba(255,255,255,0.15);" onchange="syncMannequin()">
-            <option value="S">S (Ingichka)</option>
-            <option value="M" selected>M (Normal)</option>
-            <option value="L">L (Kengroq)</option>
-            <option value="XL">XL (Sport/Katta)</option>
-          </select>
-
-          <div class="fit-suggestion" id="fitAdvice">Tavsiya: Sizga M o‘lchamdagi modellar ideal mos keladi.</div>
-        </div>
-      </div>
+    <div class="panel">
+      <div style="font-weight:800;margin-bottom:8px;"><span id="favTitle"></span> (<span id="favCount">0</span>)</div>
+      <div id="favList" style="font-size:12px;color:var(--muted);"></div>
     </div>
-  </main>
+    <div class="panel">
+      <div style="font-weight:800;margin-bottom:8px;" id="histTitle"></div>
+      <div id="historyList" style="font-size:12px;color:var(--muted);"></div>
+    </div>
+  </section>
 
-  <!-- Admin Panel View -->
-  <main id="screen-admin" class="app-screen">
-    <div class="section-title"><span>Admin Panel</span></div>
-    <div class="admin-screen">
-      <div class="admin-auth" id="adminAuthBox">
-        <i class="fa-solid fa-lock" style="font-size: 36px; color: var(--accent-gold); margin-bottom: 12px;"></i>
-        <h4 style="margin-bottom: 12px;">Xavfsiz kirish</h4>
-        <input type="password" id="adminPass" class="form-input" placeholder="Parol kiriting" style="text-align: center; margin-bottom: 12px;">
-        <button class="btn-submit" onclick="checkAdminPass()">Kirish</button>
-      </div>
-      <div id="adminContent" style="display: none;">
-        <div style="background:#FFF; padding:16px; border-radius:12px; border:1px solid var(--border-color);">
-          <h4 style="margin-bottom: 10px;"><i class="fa-solid fa-chart-line"></i> Do‘kon statistikasi</h4>
-          <p style="font-size: 13px; color: var(--text-muted);">Faol buyurtmalar: <strong style="color:var(--text-dark)">0 ta</strong></p>
-          <p style="font-size: 13px; color: var(--text-muted); margin-top: 4px;">Katalogdagi mahsulotlar: <strong>12 ta</strong></p>
-        </div>
-      </div>
+  <div class="compare-bar" id="compareBar">
+    <span style="font-size:12px;font-weight:700;" id="compareText"></span>
+    <div style="display:flex;gap:6px;">
+      <button class="btn ghost" style="padding:6px 10px;" onclick="clearCompare()" id="clearCmpBtn"></button>
+      <button class="btn gold" style="padding:6px 12px;" onclick="openCompare()" id="openCmpBtn"></button>
     </div>
-  </main>
-
-  <!-- Bottom Navigation -->
-  <nav class="bottom-nav">
-    <div class="nav-item active" onclick="switchScreen('store')">
-      <i class="fa-solid fa-shop"></i>
-      <span>Do‘kon</span>
-    </div>
-    <div class="nav-item" onclick="switchScreen('fit')">
-      <i class="fa-solid fa-child"></i>
-      <span>Virtual Fit</span>
-    </div>
-    <div class="nav-item" onclick="switchScreen('cart')">
-      <i class="fa-solid fa-bag-shopping"></i>
-      <span class="nav-badge" id="cartBadge" style="display: none;">0</span>
-      <span>Savat</span>
-    </div>
-    <div class="nav-item" onclick="switchScreen('admin')">
-      <i class="fa-solid fa-user-gear"></i>
-      <span>Admin</span>
-    </div>
-  </nav>
-
-  <!-- Toast Notification -->
-  <div id="toast" class="toast">
-    <i class="fa-solid fa-circle-check" style="color: var(--accent-gold);"></i>
-    <span id="toastMsg">Savatga qo‘shildi!</span>
   </div>
 
+  <div class="modal" id="compareModal">
+    <div class="modal-box">
+      <h3 style="margin-bottom:10px;" id="cmpModalTitle"></h3>
+      <div id="compareTable"></div>
+      <button class="btn" style="width:100%;margin-top:12px;" onclick="closeCompare()" id="closeCmpBtn"></button>
+    </div>
+  </div>
+
+  <div class="modal" id="adminModal">
+    <div class="modal-box">
+      <h3 style="margin-bottom:10px;" id="admTitle"></h3>
+      <div id="adminGate">
+        <div class="field"><input id="adminPass" type="password" /></div>
+        <div style="display:flex;gap:8px;">
+          <button class="btn ghost" onclick="closeAdmin()" id="admCancelBtn"></button>
+          <button class="btn gold" onclick="unlockAdmin()" id="admLoginBtn"></button>
+        </div>
+      </div>
+      <div id="adminStock" style="display:none;">
+        <div style="font-size:12px;color:var(--muted);margin-bottom:8px;" id="admStockHint"></div>
+        <div id="stockRows"></div>
+        <button class="btn" style="width:100%;margin-top:12px;" onclick="closeAdmin()" id="admCloseBtn"></button>
+      </div>
+    </div>
+  </div>
+
+  <nav class="nav">
+    <button class="active" data-tab="home" onclick="switchTab('home')"><i class="fa-solid fa-house"></i><span></span></button>
+    <button data-tab="catalog" onclick="switchTab('catalog')"><i class="fa-solid fa-border-all"></i><span></span></button>
+    <button data-tab="outfit" onclick="switchTab('outfit')"><i class="fa-solid fa-wand-magic-sparkles"></i><span></span></button>
+    <button data-tab="cart" onclick="switchTab('cart')"><i class="fa-solid fa-bag-shopping"></i><span class="dot" id="cartDot">0</span><span></span></button>
+    <button data-tab="profile" onclick="switchTab('profile')"><i class="fa-regular fa-user"></i><span></span></button>
+  </nav>
+
+  <div class="toast" id="toast"></div>
+
   <script>
-    // Real Mahsulotlar Ro‘yxati (Real rasm va xususiyatlar bilan)
-    const PRODUCTS = [
-      {
-        id: 1,
-        title: "Vipbrand Trench Palto",
-        category: "Ustki kiyim",
-        sub: "Qish • Premium Jun",
-        price: 1550000,
-        img: "https://images.unsplash.com/photo-1591047139829-d91aecb6caea?w=600&auto=format&fit=crop&q=80",
-        badge: "YANGI",
-        stock: "Oxirgi 2 dona",
-        color: "#2C313D",
-        sizes: ["M", "L", "XL"]
+    const tg = window.Telegram?.WebApp;
+    if (tg) { tg.ready(); tg.expand(); }
+    const u = tg?.initDataUnsafe?.user;
+    if (u?.first_name) document.getElementById('tgName').textContent = `${u.first_name} ${u.last_name || ''}`.trim();
+
+    const I18N = {
+      uz: {
+        sub: 'Smart Stylist • Showroom Pass',
+        search: 'Model, kategoriya yoki uslub qidiring...',
+        heroSmall: 'VIP Capsule 2026/27',
+        heroTitle: 'Aqlli obraz va Showroom Pass',
+        heroDesc: 'Tayyor komplekt yig‘ing, razmerni kalkulyatorda tekshiring va bron kartasi oling.',
+        nav: ['Do‘kon', 'Katalog', 'Obraz', 'Savat', 'Profil'],
+        cats: { 'Barchasi': 'Barchasi', 'Ustki kiyim': 'Ustki kiyim', 'Shim': 'Shim', 'Oyoq kiyim': 'Oyoq kiyim', 'Aksessuar': 'Aksessuar' },
+        currency: 'so‘m',
+        lastOne: 'Oxirgi 1 dona',
+        lowStock: 'Oz qoldi',
+        addCart: '+ Savat',
+        addedCart: 'savatga qo‘shildi',
+        maxCmp: 'Maksimum 3 ta model',
+        cmpReady: n => `${n} ta model solishtirishga tayyor`,
+        clear: 'Tozalash',
+        compare: 'Solishtir',
+        cmpTitle: 'Model taqqoslash',
+        colModel: 'Model', colPrice: 'Narx', colMat: 'Material',
+        close: 'Yopish',
+        aiTitle: 'AI Obraz Generator',
+        aiDesc: 'Uslubni tanlang — tizim tayyor komplekt tuzadi.',
+        vibes: { vip: 'VIP Kecha', office: 'Ofis', street: 'Kundalik' },
+        bundleLabel: 'Komplekt',
+        addBundle: 'Komplektni savatga qo‘shish',
+        bundleAdded: 'Tayyor komplekt savatga qo‘shildi',
+        calcTitle: 'Smart Razmer Kalkulyatori',
+        lblH: 'Bo‘y (sm)', lblW: 'Vazn (kg)', lblFit: 'O‘tirish uslubi',
+        calcRes: (sz, fit) => `Tavsiya etilgan razmer: <b>${sz}</b> (${fit.toUpperCase()})`,
+        cartEmpty: 'Savat bo‘sh',
+        lblTotal: 'Jami:',
+        lblName: 'Ism', namePh: 'Ismingiz', lblPhone: 'Telefon', lblTime: 'Showroom vaqti',
+        createPass: 'Showroom Pass yaratish & yuborish',
+        fillContact: 'Ism va telefonni kiriting',
+        passReady: 'Showroom Pass tayyor',
+        today: 'Bugun',
+        profileSub: 'Sevimlilar, bronlar va sozlamalar',
+        favTitle: 'Sevimlilar', favEmpty: 'Hali tanlanmagan.',
+        histTitle: 'Bron tarixi', histEmpty: 'Hozircha bron yo‘q.',
+        admTitle: 'Admin kirish', admPassPh: 'Parol', admWrong: 'Parol noto‘g‘ri',
+        admLogin: 'Kirish', admStockHint: 'Ombor qoldig‘i (faqat adminda):', pcs: 'dona'
       },
-      {
-        id: 2,
-        title: "Bronze Bomber Jacket",
-        category: "Ustki kiyim",
-        sub: "Bahor • Waterproof",
-        price: 980000,
-        img: "https://images.unsplash.com/photo-1551028719-00167b16eac5?w=600&auto=format&fit=crop&q=80",
-        badge: "VIP",
-        stock: "Sotuvda bor",
-        color: "#8B6F47",
-        sizes: ["S", "M", "L"]
+      ru: {
+        sub: 'Умный стилист • Showroom Pass',
+        search: 'Поиск модели, категории или стиля...',
+        heroSmall: 'VIP Капсула 2026/27',
+        heroTitle: 'Умный образ и Showroom Pass',
+        heroDesc: 'Соберите готовый комплект, проверьте размер и получите пропуск в шоурум.',
+        nav: ['Магазин', 'Каталог', 'Образ', 'Корзина', 'Профиль'],
+        cats: { 'Barchasi': 'Все', 'Ustki kiyim': 'Верхняя одежда', 'Shim': 'Брюки', 'Oyoq kiyim': 'Обувь', 'Aksessuar': 'Аксессуары' },
+        currency: 'сум',
+        lastOne: 'Последняя 1 шт.',
+        lowStock: 'Мало осталось',
+        addCart: '+ В корзину',
+        addedCart: 'добавлено в корзину',
+        maxCmp: 'Максимум 3 модели',
+        cmpReady: n => `${n} моделей готовы к сравнению`,
+        clear: 'Очистить',
+        compare: 'Сравнить',
+        cmpTitle: 'Сравнение моделей',
+        colModel: 'Модель', colPrice: 'Цена', colMat: 'Материал',
+        close: 'Закрыть',
+        aiTitle: 'AI Генератор образа',
+        aiDesc: 'Выберите стиль — система соберёт готовый комплект.',
+        vibes: { vip: 'VIP Вечер', office: 'Офис', street: 'Повседневный' },
+        bundleLabel: 'Комплект',
+        addBundle: 'Добавить комплект в корзину',
+        bundleAdded: 'Готовый комплект добавлен в корзину',
+        calcTitle: 'Умный калькулятор размера',
+        lblH: 'Рост (см)', lblW: 'Вес (кг)', lblFit: 'Посадка',
+        calcRes: (sz, fit) => `Рекомендуемый размер: <b>${sz}</b> (${fit.toUpperCase()})`,
+        cartEmpty: 'Корзина пуста',
+        lblTotal: 'Итого:',
+        lblName: 'Имя', namePh: 'Ваше имя', lblPhone: 'Телефон', lblTime: 'Время шоурума',
+        createPass: 'Создать Showroom Pass и отправить',
+        fillContact: 'Введите имя и телефон',
+        passReady: 'Showroom Pass готов',
+        today: 'Сегодня',
+        profileSub: 'Избранное, брони и настройки',
+        favTitle: 'Избранное', favEmpty: 'Пока ничего не выбрано.',
+        histTitle: 'История броней', histEmpty: 'Броней пока нет.',
+        admTitle: 'Вход для админа', admPassPh: 'Пароль', admWrong: 'Неверный пароль',
+        admLogin: 'Войти', admStockHint: 'Остатки на складе (только админ):', pcs: 'шт.'
       },
-      {
-        id: 3,
-        title: "Noir Oversize Hoodie",
-        category: "Ustki kiyim",
-        sub: "Kuz/Qish • Paxta",
-        price: 520000,
-        img: "https://images.unsplash.com/photo-1556821840-3a63f95609a7?w=600&auto=format&fit=crop&q=80",
-        badge: "TOP",
-        stock: "Oxirgi 1 dona",
-        color: "#18181A",
-        sizes: ["M", "L", "XL"]
-      },
-      {
-        id: 4,
-        title: "Tailored Slim Shim",
-        category: "Shim",
-        sub: "Klassik • Junli",
-        price: 610000,
-        img: "https://images.unsplash.com/photo-1624378439575-d8705ad7ae80?w=600&auto=format&fit=crop&q=80",
-        badge: "HIT",
-        stock: "Sotuvda bor",
-        color: "#23262E",
-        sizes: ["30", "32", "34"]
-      },
-      {
-        id: 5,
-        title: "Wide-Leg Premium Denim",
-        category: "Shim",
-        sub: "Retro • Vintage Blue",
-        price: 680000,
-        img: "https://images.unsplash.com/photo-1541099649105-f69ad21f3246?w=600&auto=format&fit=crop&q=80",
-        badge: "YANGI",
-        stock: "Oz qoldi",
-        color: "#3B5998",
-        sizes: ["30", "32", "34", "36"]
-      },
-      {
-        id: 6,
-        title: "Oxford Lofer Poyabzal",
-        category: "Oyoq kiyim",
-        sub: "Tabiiy Charm",
-        price: 790000,
-        img: "https://images.unsplash.com/photo-1533867617858-e7b97e060509?w=600&auto=format&fit=crop&q=80",
-        badge: "CLASSIC",
-        stock: "Oxirgi 1 dona",
-        color: "#211611",
-        sizes: ["40", "41", "42"]
-      },
-      {
-        id: 7,
-        title: "Classic Chelsea Boots",
-        category: "Oyoq kiyim",
-        sub: "Kuz/Qish • Suede",
-        price: 1150000,
-        img: "https://images.unsplash.com/photo-1608256246200-53e635b5b65f?w=600&auto=format&fit=crop&q=80",
-        badge: "VIP",
-        stock: "Sotuvda bor",
-        color: "#4A3B32",
-        sizes: ["41", "42", "43"]
-      },
-      {
-        id: 8,
-        title: "Retro Chunky Sneakers",
-        category: "Oyoq kiyim",
-        sub: "Sport/Urban",
-        price: 850000,
-        img: "https://images.unsplash.com/photo-1549298916-b41d501d3772?w=600&auto=format&fit=crop&q=80",
-        badge: "URBAN",
-        stock: "Sotuvda bor",
-        color: "#E2E2E2",
-        sizes: ["41", "42", "43"]
-      },
-      {
-        id: 9,
-        title: "VIP Leather Travel Bag",
-        category: "Aksessuar",
-        sub: "Tabiiy Charm",
-        price: 1350000,
-        img: "https://images.unsplash.com/photo-1547949003-9792a18a2601?w=600&auto=format&fit=crop&q=80",
-        badge: "LUXURY",
-        stock: "Oxirgi 1 dona",
-        color: "#281D1A",
-        sizes: ["OneSize"]
-      },
-      {
-        id: 10,
-        title: "Minimalist Clutch Bag",
-        category: "Aksessuar",
-        sub: "Kundalik • Matte Black",
-        price: 490000,
-        img: "https://images.unsplash.com/photo-1584917865442-de89df76afd3?w=600&auto=format&fit=crop&q=80",
-        badge: "NEW",
-        stock: "Sotuvda bor",
-        color: "#111111",
-        sizes: ["OneSize"]
-      },
-      {
-        id: 11,
-        title: "Designer Street Cap",
-        category: "Aksessuar",
-        sub: "Paxta • Embroidery",
-        price: 210000,
-        img: "https://images.unsplash.com/photo-1588850561407-ed78c282e89b?w=600&auto=format&fit=crop&q=80",
-        badge: "TOP",
-        stock: "Sotuvda bor",
-        color: "#222222",
-        sizes: ["OneSize"]
-      },
-      {
-        id: 12,
-        title: "Premium Suede Jacket",
-        category: "Ustki kiyim",
-        sub: "Tan Brown • Limited",
-        price: 1850000,
-        img: "https://images.unsplash.com/photo-1483985988355-763728e1935b?w=600&auto=format&fit=crop&q=80",
-        badge: "LIMITED",
-        stock: "Oxirgi 2 dona",
-        color: "#8B5A2B",
-        sizes: ["M", "L"]
+      en: {
+        sub: 'Smart Stylist • Showroom Pass',
+        search: 'Search model, category or style...',
+        heroSmall: 'VIP Capsule 2026/27',
+        heroTitle: 'Smart Outfits & Showroom Pass',
+        heroDesc: 'Build a full look, check your size, and get a showroom booking pass.',
+        nav: ['Shop', 'Catalog', 'Outfits', 'Cart', 'Profile'],
+        cats: { 'Barchasi': 'All', 'Ustki kiyim': 'Outerwear', 'Shim': 'Trousers', 'Oyoq kiyim': 'Footwear', 'Aksessuar': 'Accessories' },
+        currency: 'UZS',
+        lastOne: 'Last 1 left',
+        lowStock: 'Low stock',
+        addCart: '+ Cart',
+        addedCart: 'added to cart',
+        maxCmp: 'Up to 3 items',
+        cmpReady: n => `${n} items ready to compare`,
+        clear: 'Clear',
+        compare: 'Compare',
+        cmpTitle: 'Compare models',
+        colModel: 'Model', colPrice: 'Price', colMat: 'Material',
+        close: 'Close',
+        aiTitle: 'AI Outfit Generator',
+        aiDesc: 'Pick a vibe — we assemble a complete look.',
+        vibes: { vip: 'VIP Evening', office: 'Office', street: 'Everyday' },
+        bundleLabel: 'Bundle',
+        addBundle: 'Add bundle to cart',
+        bundleAdded: 'Bundle added to cart',
+        calcTitle: 'Smart Size Calculator',
+        lblH: 'Height (cm)', lblW: 'Weight (kg)', lblFit: 'Fit style',
+        calcRes: (sz, fit) => `Recommended size: <b>${sz}</b> (${fit.toUpperCase()})`,
+        cartEmpty: 'Cart is empty',
+        lblTotal: 'Total:',
+        lblName: 'Name', namePh: 'Your name', lblPhone: 'Phone', lblTime: 'Showroom time',
+        createPass: 'Create Showroom Pass & send',
+        fillContact: 'Enter name and phone',
+        passReady: 'Showroom Pass ready',
+        today: 'Today',
+        profileSub: 'Favorites, bookings & settings',
+        favTitle: 'Favorites', favEmpty: 'No favorites yet.',
+        histTitle: 'Booking history', histEmpty: 'No bookings yet.',
+        admTitle: 'Admin login', admPassPh: 'Password', admWrong: 'Wrong password',
+        admLogin: 'Login', admStockHint: 'Stock levels (admin only):', pcs: 'pcs'
       }
+    };
+
+    const PRODUCTS = [
+      { id: 1, title: { uz: 'VIP Trench Palto', ru: 'VIP Тренч Пальто', en: 'VIP Trench Coat' }, cat: 'Ustki kiyim', vibe: 'vip', material: { uz: 'Jun 80%', ru: 'Шерсть 80%', en: 'Wool 80%' }, price: 1550000, stock: 2, badge: 'NEW', sizes: ['M','L','XL'], img: 'https://images.unsplash.com/photo-1591047139829-d91aecb6caea?w=600&auto=format&fit=crop&q=80' },
+      { id: 2, title: { uz: 'Bronze Bomber', ru: 'Бронзовый Бомбер', en: 'Bronze Bomber' }, cat: 'Ustki kiyim', vibe: 'street', material: { uz: 'Texnik mato', ru: 'Техно-ткань', en: 'Tech fabric' }, price: 980000, stock: 6, badge: 'VIP', sizes: ['S','M','L'], img: 'https://images.unsplash.com/photo-1551028719-00167b16eac5?w=600&auto=format&fit=crop&q=80' },
+      { id: 3, title: { uz: 'Noir Hoodie', ru: 'Худи Noir', en: 'Noir Hoodie' }, cat: 'Ustki kiyim', vibe: 'street', material: { uz: 'Paxta 100%', ru: 'Хлопок 100%', en: 'Cotton 100%' }, price: 520000, stock: 1, badge: 'TOP', sizes: ['M','L','XL'], img: 'https://images.unsplash.com/photo-1556821840-3a63f95609a7?w=600&auto=format&fit=crop&q=80' },
+      { id: 4, title: { uz: 'Tailored Shim', ru: 'Классические Брюки', en: 'Tailored Trousers' }, cat: 'Shim', vibe: 'office', material: { uz: 'Jun + Elastan', ru: 'Шерсть + Эластан', en: 'Wool + Elastane' }, price: 610000, stock: 5, badge: 'HIT', sizes: ['30','32','34'], img: 'https://images.unsplash.com/photo-1624378439575-d8705ad7ae80?w=600&auto=format&fit=crop&q=80' },
+      { id: 5, title: { uz: 'Oxford Lofer', ru: 'Лоферы Oxford', en: 'Oxford Loafers' }, cat: 'Oyoq kiyim', vibe: 'office', material: { uz: 'Tabiiy charm', ru: 'Натуральная кожа', en: 'Genuine leather' }, price: 790000, stock: 1, badge: 'CLASSIC', sizes: ['40','41','42'], img: 'https://images.unsplash.com/photo-1533867617858-e7b97e060509?w=600&auto=format&fit=crop&q=80' },
+      { id: 6, title: { uz: 'VIP Leather Bag', ru: 'Кожаная Сумка VIP', en: 'VIP Leather Bag' }, cat: 'Aksessuar', vibe: 'vip', material: { uz: 'Charm', ru: 'Кожа', en: 'Leather' }, price: 1350000, stock: 3, badge: 'LUX', sizes: ['One'], img: 'https://images.unsplash.com/photo-1547949003-9792a18a2601?w=600&auto=format&fit=crop&q=80' }
     ];
 
+    const CATS = ['Barchasi', 'Ustki kiyim', 'Shim', 'Oyoq kiyim', 'Aksessuar'];
+    let activeLang = localStorage.getItem('vip_lang') || 'uz';
+    let activeCat = 'Barchasi';
+    let activeVibe = 'vip';
+    let sizes = Object.fromEntries(PRODUCTS.map(p => [p.id, p.sizes[0]]));
     let cart = [];
-    let selectedCategory = "Barchasi";
-    let selectedSizes = {};
+    let favs = JSON.parse(localStorage.getItem('vip_favs') || '[]');
+    let compareIds = [];
+    let history = JSON.parse(localStorage.getItem('vip_orders') || '[]');
+    let taps = 0;
 
-    // Initialize WebApp
-    const tg = window.Telegram?.WebApp;
-    if (tg) {
-      tg.ready();
-      tg.expand();
+    const T = () => I18N[activeLang] || I18N.uz;
+    const pTitle = p => p.title[activeLang] || p.title.uz;
+    const pMat = p => p.material[activeLang] || p.material.uz;
+    const fmt = n => `${Number(n).toLocaleString('uz-UZ')} ${T().currency}`;
+    const stockLabel = s => s <= 1 ? T().lastOne : s <= 3 ? T().lowStock : '';
+
+    function toast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.add('show');
+      clearTimeout(toast._t);
+      toast._t = setTimeout(() => el.classList.remove('show'), 2000);
     }
 
-    // Render Products
-    function renderProducts(filter = "Barchasi", search = "") {
-      const container = document.getElementById("productsContainer");
-      container.innerHTML = "";
+    function applyStaticI18N() {
+      const t = T();
+      document.documentElement.lang = activeLang;
+      document.querySelectorAll('.lang-btn').forEach(b => b.classList.toggle('active', b.dataset.lang === activeLang));
+      document.getElementById('subMain').textContent = t.sub;
+      document.getElementById('searchInput').placeholder = t.search;
+      document.getElementById('heroSmall').textContent = t.heroSmall;
+      document.getElementById('heroTitle').textContent = t.heroTitle;
+      document.getElementById('heroDesc').textContent = t.heroDesc;
+      const navSpans = document.querySelectorAll('.nav button span:last-child');
+      t.nav.forEach((lbl, i) => { if (navSpans[i]) navSpans[i].textContent = lbl; });
 
+      document.getElementById('aiTitle').textContent = t.aiTitle;
+      document.getElementById('aiDesc').textContent = t.aiDesc;
+      document.getElementById('vibeVip').textContent = t.vibes.vip;
+      document.getElementById('vibeOffice').textContent = t.vibes.office;
+      document.getElementById('vibeStreet').textContent = t.vibes.street;
+      document.getElementById('addBundleBtn').textContent = t.addBundle;
+
+      document.getElementById('calcTitle').textContent = t.calcTitle;
+      document.getElementById('lblH').textContent = t.lblH;
+      document.getElementById('lblW').textContent = t.lblW;
+      document.getElementById('lblFit').textContent = t.lblFit;
+
+      document.getElementById('lblTotal').textContent = t.lblTotal;
+      document.getElementById('lblName').textContent = t.lblName;
+      document.getElementById('bName').placeholder = t.namePh;
+      document.getElementById('lblPhone').textContent = t.lblPhone;
+      document.getElementById('lblTime').textContent = t.lblTime;
+      document.getElementById('createPassBtn').textContent = t.createPass;
+
+      document.getElementById('profileSub').textContent = t.profileSub;
+      document.getElementById('favTitle').textContent = t.favTitle;
+      document.getElementById('histTitle').textContent = t.histTitle;
+
+      document.getElementById('clearCmpBtn').textContent = t.clear;
+      document.getElementById('openCmpBtn').textContent = t.compare;
+      document.getElementById('cmpModalTitle').textContent = t.cmpTitle;
+      document.getElementById('closeCmpBtn').textContent = t.close;
+
+      document.getElementById('admTitle').textContent = t.admTitle;
+      document.getElementById('adminPass').placeholder = t.admPassPh;
+      document.getElementById('admCancelBtn').textContent = t.close;
+      document.getElementById('admLoginBtn').textContent = t.admLogin;
+      document.getElementById('admStockHint').textContent = t.admStockHint;
+      document.getElementById('admCloseBtn').textContent = t.close;
+    }
+
+    window.setLang = lang => {
+      activeLang = lang;
+      localStorage.setItem('vip_lang', lang);
+      applyStaticI18N();
+      renderChips();
+      renderAll();
+      renderBundle();
+      calcSize();
+      renderCart();
+      renderStockRows();
+    };
+
+    function cardHTML(p) {
+      const lbl = stockLabel(p.stock);
+      const isFav = favs.includes(p.id);
+      const isCmp = compareIds.includes(p.id);
+      const title = pTitle(p);
+      const catLabel = T().cats[p.cat] || p.cat;
+      return `
+        <article class="card">
+          ${p.badge ? `<span class="badge">${p.badge}</span>` : ''}
+          ${lbl ? `<span class="badge low">${lbl}</span>` : ''}
+          <div class="thumb">
+            <img src="${p.img}" alt="${title}" loading="lazy" />
+            <button class="fav-btn ${isFav?'active':''}" onclick="toggleFav(${p.id})"><i class="fa-solid fa-heart"></i></button>
+          </div>
+          <div class="card-body">
+            <div class="cat">${catLabel}</div>
+            <div class="p-title">${title}</div>
+            <div class="price">${fmt(p.price)}</div>
+            <div class="sizes">
+              ${p.sizes.map(s => `<button class="sz ${s===sizes[p.id]?'active':''}" onclick="pickSize(${p.id},'${s}')">${s}</button>`).join('')}
+            </div>
+            <div class="row-actions">
+              <button class="btn" onclick="addCart(${p.id})">${T().addCart}</button>
+              <button class="cmp-btn ${isCmp?'active':''}" onclick="toggleCompare(${p.id})"><i class="fa-solid fa-scale-balanced"></i></button>
+            </div>
+          </div>
+        </article>`;
+    }
+
+    function renderAll() {
+      const q = document.getElementById('searchInput').value.trim().toLowerCase();
       const filtered = PRODUCTS.filter(p => {
-        const catMatch = filter === "Barchasi" || p.category === filter;
-        const searchMatch = p.title.toLowerCase().includes(search.toLowerCase());
-        return catMatch && searchMatch;
+        const catOk = activeCat === 'Barchasi' || p.cat === activeCat;
+        const catText = (T().cats[p.cat] || p.cat).toLowerCase();
+        const qOk = !q || pTitle(p).toLowerCase().includes(q) || catText.includes(q);
+        return catOk && qOk;
       });
-
-      document.getElementById("items-count").textContent = `${filtered.length} mahsulot`;
-
-      filtered.forEach(p => {
-        const sizeKey = `p-${p.id}`;
-        if (!selectedSizes[sizeKey]) {
-          selectedSizes[sizeKey] = p.sizes[0];
-        }
-
-        const sizeButtons = p.sizes.map(s => `
-          <button class="size-btn ${selectedSizes[sizeKey] === s ? 'active' : ''}" onclick="selectSize(${p.id}, '${s}', event)">${s}</button>
-        `).join("");
-
-        const card = document.createElement("div");
-        card.className = "product-card";
-        card.innerHTML = `
-          ${p.badge ? `<span class="card-badge">${p.badge}</span>` : ''}
-          ${p.stock.includes("1 dona") ? `<span class="stock-badge">1 dona qoldi</span>` : ''}
-          <div class="product-img-wrapper">
-            <img src="${p.img}" class="product-img" alt="${p.title}">
-          </div>
-          <div class="product-info">
-            <span class="prod-category">${p.category} • ${p.sub}</span>
-            <h3 class="prod-title">${p.title}</h3>
-            <div class="prod-price">${p.price.toLocaleString("uz-UZ")} so‘m</div>
-            <div class="size-selector">${sizeButtons}</div>
-            <div class="action-btn-row">
-              <button class="btn-buy" onclick="addToCart(${p.id})"><i class="fa-solid fa-cart-plus"></i> + Savat</button>
-              <button class="btn-fit-quick" onclick="quickFit(${p.id})"><i class="fa-solid fa-child"></i></button>
-            </div>
-          </div>
-        `;
-        container.appendChild(card);
-      });
+      document.getElementById('homeGrid').innerHTML = PRODUCTS.slice(0, 4).map(cardHTML).join('');
+      document.getElementById('catalogGrid').innerHTML = filtered.map(cardHTML).join('');
+      renderCompareBar();
+      renderProfile();
     }
 
-    // Select Size
-    window.selectSize = function(prodId, size, e) {
-      e.stopPropagation();
-      selectedSizes[`p-${prodId}`] = size;
-      renderProducts(selectedCategory, document.getElementById("searchInput").value);
+    function renderChips() {
+      document.getElementById('chipsBar').innerHTML = CATS.map(c =>
+        `<button class="chip ${c===activeCat?'active':''}" onclick="setCat('${c}')">${T().cats[c] || c}</button>`
+      ).join('');
+    }
+
+    window.setCat = c => { activeCat = c; renderChips(); renderAll(); };
+    window.pickSize = (id, s) => { sizes[id] = s; renderAll(); };
+
+    window.addCart = (id, silent = false) => {
+      const p = PRODUCTS.find(x => x.id === id);
+      cart.push({ ...p, size: sizes[id] });
+      renderCart();
+      if (!silent) toast(`${pTitle(p)} ${T().addedCart}`);
     };
 
-    // Filter Category
-    window.filterCategory = function(cat) {
-      selectedCategory = cat;
-      document.querySelectorAll(".cat-chip").forEach(btn => {
-        btn.classList.toggle("active", btn.textContent.includes(cat) || (cat === "Barchasi" && btn.textContent.includes("Barchasi")));
-      });
-      renderProducts(cat, document.getElementById("searchInput").value);
+    window.toggleFav = id => {
+      favs = favs.includes(id) ? favs.filter(x => x !== id) : [...favs, id];
+      localStorage.setItem('vip_favs', JSON.stringify(favs));
+      renderAll();
     };
 
-    // Add to Cart
-    window.addToCart = function(id) {
-      const p = PRODUCTS.find(prod => prod.id === id);
-      const size = selectedSizes[`p-${id}`];
-      cart.push({ ...p, selectedSize: size });
-      updateCartUI();
-      showToast(`${p.title} (${size}) savatga qo‘shildi!`);
+    window.toggleCompare = id => {
+      if (compareIds.includes(id)) compareIds = compareIds.filter(x => x !== id);
+      else if (compareIds.length < 3) compareIds.push(id);
+      else return toast(T().maxCmp);
+      renderAll();
+    };
+    window.clearCompare = () => { compareIds = []; renderAll(); };
+    window.openCompare = () => {
+      const t = T();
+      const items = PRODUCTS.filter(p => compareIds.includes(p.id));
+      document.getElementById('compareTable').innerHTML = `<table><thead><tr><th>${t.colModel}</th><th>${t.colPrice}</th><th>${t.colMat}</th></tr></thead><tbody>${
+        items.map(i => `<tr><td><b>${pTitle(i)}</b></td><td>${fmt(i.price)}</td><td>${pMat(i)}</td></tr>`).join('')
+      }</tbody></table>`;
+      document.getElementById('compareModal').classList.add('open');
+    };
+    window.closeCompare = () => document.getElementById('compareModal').classList.remove('open');
+
+    function renderCompareBar() {
+      const bar = document.getElementById('compareBar');
+      bar.classList.toggle('show', compareIds.length >= 2);
+      document.getElementById('compareText').textContent = T().cmpReady(compareIds.length);
+    }
+
+    function getBundle() {
+      const picks = PRODUCTS.filter(p => p.vibe === activeVibe);
+      return picks.length ? picks : PRODUCTS.slice(0, 3);
+    }
+    window.setVibe = v => {
+      activeVibe = v;
+      document.querySelectorAll('#vibeSeg button').forEach(b => b.classList.toggle('active', b.dataset.vibe === v));
+      renderBundle();
+    };
+    function renderBundle() {
+      const items = getBundle();
+      const sum = items.reduce((a, b) => a + b.price, 0);
+      document.getElementById('bundleList').innerHTML = items.map(i =>
+        `<div class="cart-row"><img src="${i.img}" alt="${pTitle(i)}" /><div style="flex:1;"><b>${pTitle(i)}</b><div style="font-size:11px;color:var(--muted);">${T().cats[i.cat] || i.cat}</div></div><b>${fmt(i.price)}</b></div>`
+      ).join('') + `<div style="text-align:right;font-weight:800;margin-top:8px;">${T().bundleLabel}: ${fmt(sum)}</div>`;
+    }
+    window.addBundleToCart = () => {
+      getBundle().forEach(i => addCart(i.id, true));
+      toast(T().bundleAdded);
+      switchTab('cart');
     };
 
-    // Quick Fit
-    window.quickFit = function(id) {
-      const p = PRODUCTS.find(prod => prod.id === id);
-      switchScreen('fit');
-      if (p.color) {
-        if (p.category === "Ustki kiyim") {
-          document.getElementById("coatBody").setAttribute("fill", p.color);
-          document.getElementById("sleeveL").setAttribute("fill", p.color);
-          document.getElementById("sleeveR").setAttribute("fill", p.color);
-        } else if (p.category === "Shim") {
-          document.getElementById("pantL").setAttribute("fill", p.color);
-          document.getElementById("pantR").setAttribute("fill", p.color);
-        } else if (p.category === "Oyoq kiyim") {
-          document.getElementById("shoeL").setAttribute("fill", p.color);
-          document.getElementById("shoeR").setAttribute("fill", p.color);
-        }
-      }
-      showToast(`${p.title} manekenga kiyintirildi!`);
+    window.calcSize = () => {
+      const h = Number(document.getElementById('calcH').value) || 175;
+      const w = Number(document.getElementById('calcW').value) || 70;
+      const fit = document.getElementById('calcFit').value;
+      const idx = w / ((h / 100) ** 2);
+      let base = idx < 20.5 ? 'S' : idx < 24.5 ? 'M' : idx < 28.5 ? 'L' : 'XL';
+      const order = ['S','M','L','XL'];
+      let i = order.indexOf(base);
+      if (fit === 'oversize' && i < 3) i++;
+      if (fit === 'slim' && i > 0) i--;
+      document.getElementById('calcResult').innerHTML = T().calcRes(order[i], fit);
     };
 
-    // Update Cart UI
-    function updateCartUI() {
-      const badge = document.getElementById("cartBadge");
-      badge.textContent = cart.length;
-      badge.style.display = cart.length > 0 ? "block" : "none";
-
-      const list = document.getElementById("cartList");
-      const summary = document.getElementById("cartSummarySection");
-
-      if (cart.length === 0) {
-        list.innerHTML = `
-          <div class="empty-state">
-            <i class="fa-solid fa-basket-shopping"></i>
-            <p style="font-weight: 600;">Savat bo‘sh</p>
-            <p style="font-size: 12px; margin-top: 4px;">Katalogdan mahsulotlarni qo‘shing</p>
-          </div>
-        `;
-        summary.style.display = "none";
+    function renderCart() {
+      const dot = document.getElementById('cartDot');
+      dot.textContent = cart.length;
+      dot.style.display = cart.length ? 'block' : 'none';
+      const list = document.getElementById('cartList');
+      const panel = document.getElementById('checkoutPanel');
+      if (!cart.length) {
+        list.innerHTML = `<div style="text-align:center;color:var(--muted);padding:18px;">${T().cartEmpty}</div>`;
+        panel.style.display = 'none';
         return;
       }
+      panel.style.display = 'block';
+      list.innerHTML = cart.map((it, idx) =>
+        `<div class="cart-row"><img src="${it.img}" alt="${pTitle(it)}" /><div style="flex:1;"><b>${pTitle(it)}</b><div style="font-size:11px;color:var(--muted);">${it.size}</div><b>${fmt(it.price)}</b></div><button class="btn ghost" style="flex:0 0 auto;" onclick="delCart(${idx})"><i class="fa-solid fa-trash"></i></button></div>`
+      ).join('');
+      document.getElementById('cartTotal').textContent = fmt(cart.reduce((a, b) => a + b.price, 0));
+    }
+    window.delCart = idx => { cart.splice(idx, 1); renderCart(); };
 
-      summary.style.display = "block";
-      list.innerHTML = "";
-      let total = 0;
+    window.createPass = () => {
+      const name = document.getElementById('bName').value.trim();
+      const phone = document.getElementById('bPhone').value.trim();
+      const time = document.getElementById('bTime').value || T().today;
+      if (!name || !phone) return toast(T().fillContact);
+      const code = `VIP-${Math.floor(100000 + Math.random() * 900000)}`;
+      const total = cart.reduce((a, b) => a + b.price, 0);
+      const record = { code, name, phone, time, total, count: cart.length };
+      history.unshift(record);
+      localStorage.setItem('vip_orders', JSON.stringify(history.slice(0, 10)));
+      document.getElementById('passBox').innerHTML = `<div class="pass-card"><small style="color:var(--gold);font-weight:700;">SHOWROOM PASS</small><h3 style="margin:4px 0;">${code}</h3><div style="font-size:12px;color:#D0D5DD;">${name} • ${time} • ${fmt(total)}</div></div>`;
+      if (tg) tg.sendData(JSON.stringify({ action: 'booking', ...record }));
+      cart = [];
+      renderCart();
+      renderProfile();
+      toast(T().passReady);
+    };
 
-      cart.forEach((item, index) => {
-        total += item.price;
-        const div = document.createElement("div");
-        div.className = "cart-item";
-        div.innerHTML = `
-          <img src="${item.img}" class="cart-item-img">
-          <div class="cart-item-details">
-            <div>
-              <div class="cart-item-title">${item.title}</div>
-              <div class="cart-item-meta">O‘lcham: ${item.selectedSize}</div>
-            </div>
-            <div class="cart-item-price">${item.price.toLocaleString("uz-UZ")} so‘m</div>
-          </div>
-          <button class="cart-remove" onclick="removeFromCart(${index})"><i class="fa-solid fa-trash-can"></i></button>
-        `;
-        list.appendChild(div);
-      });
-
-      document.getElementById("summaryCount").textContent = `${cart.length} ta`;
-      document.getElementById("summaryTotal").textContent = `${total.toLocaleString("uz-UZ")} so‘m`;
+    function renderProfile() {
+      const t = T();
+      document.getElementById('favCount').textContent = favs.length;
+      const favItems = PRODUCTS.filter(p => favs.includes(p.id));
+      document.getElementById('favList').innerHTML = favItems.length ? favItems.map(i => `<div>• ${pTitle(i)} (${fmt(i.price)})</div>`).join('') : t.favEmpty;
+      document.getElementById('historyList').innerHTML = history.length ? history.map(h => `<div style="padding:6px 0;border-top:1px solid var(--line);"><b>${h.code}</b> — ${fmt(h.total)} <span style="color:var(--muted);">(${h.time})</span></div>`).join('') : t.histEmpty;
     }
 
-    window.removeFromCart = function(index) {
-      cart.splice(index, 1);
-      updateCartUI();
-    };
-
-    // Toast
-    function showToast(msg) {
-      const toast = document.getElementById("toast");
-      document.getElementById("toastMsg").textContent = msg;
-      toast.classList.add("show");
-      setTimeout(() => toast.classList.remove("show"), 2500);
+    function renderStockRows() {
+      document.getElementById('stockRows').innerHTML = PRODUCTS.map(p => `<div style="display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px solid var(--line);font-size:12px;"><span>${pTitle(p)}</span><b>${p.stock} ${T().pcs}</b></div>`).join('');
     }
 
-    // Switch Screen
-    window.switchScreen = function(screenName) {
-      document.querySelectorAll(".app-screen").forEach(s => s.classList.remove("active"));
-      document.querySelectorAll(".nav-item").forEach(i => i.classList.remove("active"));
-
-      document.getElementById(`screen-${screenName}`).classList.add("active");
-
-      const navItems = document.querySelectorAll(".nav-item");
-      if (screenName === 'store') navItems[0].classList.add("active");
-      if (screenName === 'fit') navItems[1].classList.add("active");
-      if (screenName === 'cart') navItems[2].classList.add("active");
-      if (screenName === 'admin') navItems[3].classList.add("active");
+    window.secretTap = () => {
+      taps++;
+      if (taps >= 5) { taps = 0; document.getElementById('adminModal').classList.add('open'); }
+    };
+    window.closeAdmin = () => document.getElementById('adminModal').classList.remove('open');
+    window.unlockAdmin = () => {
+      if (document.getElementById('adminPass').value !== 'vip2027') return toast(T().admWrong);
+      document.getElementById('adminGate').style.display = 'none';
+      document.getElementById('adminStock').style.display = 'block';
+      renderStockRows();
     };
 
-    // Virtual Fit Logic
-    window.syncMannequin = function() {
-      const h = Number(document.getElementById("heightSlider").value);
-      const size = document.getElementById("sizeSelect").value;
-      document.getElementById("heightLabel").textContent = `${h} sm`;
-
-      let scaleY = 0.85 + ((h - 150) / 60) * 0.25;
-      let scaleX = size === "S" ? 0.9 : size === "M" ? 1.0 : size === "L" ? 1.1 : 1.2;
-
-      document.getElementById("mannequinSvg").style.transform = `scale(${scaleX}, ${scaleY})`;
-
-      const advice = h < 170 ? `Tavsiya: ${size} o‘lcham (S/M qulay mos keladi)` : h < 185 ? `Tavsiya: ${size} o‘lcham ideal mos keladi` : `Tavsiya: L/XL o‘lchamdagi uzunroq modellar`;
-      document.getElementById("fitAdvice").textContent = advice;
-      document.getElementById("sizeFitLabel").textContent = `${size} (${size === "S" ? "Ingichka" : size === "M" ? "Normal" : "Keng"})`;
+    window.switchTab = name => {
+      document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+      document.querySelectorAll('.nav button').forEach(b => b.classList.toggle('active', b.dataset.tab === name));
+      document.getElementById(`tab-${name}`).classList.add('active');
     };
 
-    // Submit Booking
-    window.submitBooking = function() {
-      const name = document.getElementById("bName").value.trim();
-      const phone = document.getElementById("bPhone").value.trim();
-      const time = document.getElementById("bTime").value;
-
-      if (!name || !phone) {
-        alert("Iltimos, ism va telefon raqamingizni kiriting!");
-        return;
-      }
-
-      const itemsText = cart.map(i => `${i.title} (${i.selectedSize})`).join(", ");
-      const total = cart.reduce((sum, i) => sum + i.price, 0);
-
-      const bookingData = {
-        action: "booking",
-        name: name,
-        phone: phone,
-        time: time || "Belgilanmagan",
-        items: itemsText,
-        total: total
-      };
-
-      if (tg) {
-        tg.sendData(JSON.stringify(bookingData));
-        tg.close();
-      } else {
-        alert(`Buyurtma qabul qilindi!\nIsm: ${name}\nTelefon: ${phone}\nSumma: ${total.toLocaleString()} so‘m`);
-        cart = [];
-        updateCartUI();
-        switchScreen('store');
-      }
-    };
-
-    // Admin Auth
-    window.checkAdminPass = function() {
-      const pass = document.getElementById("adminPass").value;
-      if (pass === "vip2027") {
-        document.getElementById("adminAuthBox").style.display = "none";
-        document.getElementById("adminContent").style.display = "block";
-        showToast("Xush kelibsiz, Admin!");
-      } else {
-        alert("Noto‘g‘ri parol!");
-      }
-    };
-
-    // Search Input Event
-    document.getElementById("searchInput").addEventListener("input", (e) => {
-      renderProducts(selectedCategory, e.target.value);
-    });
-
-    // Run Initial
-    renderProducts();
-    syncMannequin();
+    document.getElementById('searchInput').addEventListener('input', renderAll);
+    applyStaticI18N();
+    renderChips();
+    renderAll();
+    renderBundle();
+    calcSize();
+    renderCart();
   </script>
 </body>
 </html>
