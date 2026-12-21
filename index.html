@@ -110,7 +110,7 @@
       <div class="brand-title">VIPBRAND UZ</div>
       <div class="brand-badge">EDITORIAL IVORY</div>
     </div>
-    <div class="search"><input id="searchInput" type="text" placeholder="Model, brend yoki rang qidiring..." oninput="renderCatalog()" /></div>
+    <div class="search"><input id="searchInput" type="text" placeholder="Model, brend, rang yoki razmer qidiring..." oninput="renderCatalog()" /></div>
   </header>
 
   <section id="tab-home" class="screen active">
@@ -188,7 +188,7 @@
       <div class="menu-row" onclick="switchTab('catalog')"><span><i class="fa-regular fa-heart" style="color:var(--ink);width:24px;"></i> Tanlanganlar</span><i class="fa-solid fa-chevron-right" style="color:var(--muted);font-size:12px;"></i></div>
       <div class="menu-row" onclick="switchTab('ai')"><span><i class="fa-solid fa-wand-magic-sparkles" style="color:var(--gold-deep);width:24px;"></i> AI Kiyim Tanlash</span><i class="fa-solid fa-chevron-right" style="color:var(--muted);font-size:12px;"></i></div>
       <div class="menu-row" onclick="toast('Ma’lumotlar Telegram profilidan olinadi')"><span><i class="fa-regular fa-user" style="color:var(--ink);width:24px;"></i> Mening ma’lumotlarim</span><i class="fa-solid fa-chevron-right" style="color:var(--muted);font-size:12px;"></i></div>
-      <div class="menu-row" onclick="toast('Toshkent, Chilonzor • 09:00–21:00')"><span><i class="fa-solid fa-location-dot" style="color:var(--ink);width:24px;"></i> Manzillarim</span><i class="fa-solid fa-chevron-right" style="color:var(--muted);font-size:12px;"></i></div>
+      <div class="menu-row" onclick="toast('Chilonzor, Toshkent • 09:00–21:00')"><span><i class="fa-solid fa-location-dot" style="color:var(--ink);width:24px;"></i> Manzillarim</span><i class="fa-solid fa-chevron-right" style="color:var(--muted);font-size:12px;"></i></div>
       <div class="menu-row" onclick="toast('Yordam: @vipbrand_admin')"><span><i class="fa-regular fa-message" style="color:var(--ink);width:24px;"></i> Qo‘llab-quvvatlash</span><i class="fa-solid fa-chevron-right" style="color:var(--muted);font-size:12px;"></i></div>
     </div>
 
@@ -278,7 +278,7 @@
     const tg = window.Telegram?.WebApp;
     if (tg) { tg.ready(); tg.expand(); }
     const STORE_OWNER_PASS = 'owner2027';
-    const STORAGE_KEY_PRODUCTS = 'vip_p_100';
+    const STORAGE_KEY_PRODUCTS = 'vip_p_100_v3';
     const now = new Date();
     const ym = d => `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}`;
 
@@ -291,74 +291,89 @@
       document.getElementById('cName').value = fullName;
     }
 
-    const BASE_PRODUCTS = [
-      { id: 1, title: 'On Cloud 5 White', cat: 'Oyoq kiyim', brand: 'On Cloud', color: 'Oq', size: '42', price: 1350000, style: 'sport', views: 48, img: 'https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=600&auto=format&fit=crop&q=80' },
-      { id: 5, title: 'Loro Piana Loafer', cat: 'Oyoq kiyim', brand: 'Loro Piana', color: 'Bej', size: '43', price: 1850000, style: 'classic', views: 36, img: 'https://images.unsplash.com/photo-1614252235316-8c857d38b5f4?w=600&auto=format&fit=crop&q=80' },
-      { id: 6, title: 'Minimal Leather Sneaker', cat: 'Oyoq kiyim', brand: 'VIPBRAND', color: 'Qora', size: '41', price: 1120000, style: 'casual', views: 29, img: 'https://images.unsplash.com/photo-1549298916-b41d501d3772?w=600&auto=format&fit=crop&q=80' },
-      { id: 7, title: 'Air Runner Pro', cat: 'Oyoq kiyim', brand: 'VIPBRAND', color: 'Qora', size: '42', price: 990000, style: 'sport', views: 22, img: 'https://images.unsplash.com/photo-1608231387042-66d1773070a5?w=600&auto=format&fit=crop&q=80' },
-      { id: 2, title: 'VIP Trench Palto', cat: 'Ustki kiyim', brand: 'VIPBRAND', color: 'Qora', size: 'L', price: 1550000, style: 'classic', views: 41, img: 'https://images.unsplash.com/photo-1591047139829-d91aecb6caea?w=600&auto=format&fit=crop&q=80' },
-      { id: 3, title: 'Bej Kashemir Sviter', cat: 'Ustki kiyim', brand: 'VIPBRAND', color: 'Bej', size: 'M', price: 780000, style: 'casual', views: 33, img: 'https://images.unsplash.com/photo-1617137968427-85924c800a22?w=600&auto=format&fit=crop&q=80' },
-      { id: 8, title: 'Oversize Oq Hoodie', cat: 'Ustki kiyim', brand: 'VIPBRAND', color: 'Oq', size: 'L', price: 540000, style: 'sport', views: 27, img: 'https://images.unsplash.com/photo-1556821840-3a63f95609a7?w=600&auto=format&fit=crop&q=80' },
-      { id: 9, title: 'Premium Blazer Kostyum', cat: 'Ustki kiyim', brand: 'VIPBRAND', color: 'Qora', size: 'M', price: 1420000, style: 'classic', views: 31, img: 'https://images.unsplash.com/photo-1507679799987-c73779587ccf?w=600&auto=format&fit=crop&q=80' },
-      { id: 4, title: 'Klassik Qora Shim', cat: 'Shim', brand: 'VIPBRAND', color: 'Qora', size: '32', price: 620000, style: 'classic', views: 28, img: 'https://images.unsplash.com/photo-1473966968600-fa801b869a1a?w=600&auto=format&fit=crop&q=80' },
-      { id: 10, title: 'Bej Chino Shim', cat: 'Shim', brand: 'VIPBRAND', color: 'Bej', size: '31', price: 490000, style: 'casual', views: 24, img: 'https://images.unsplash.com/photo-1624378439575-d8705ad7ae80?w=600&auto=format&fit=crop&q=80' },
-      { id: 11, title: 'Relaxed Fit Jinsi', cat: 'Shim', brand: 'VIPBRAND', color: 'Oq', size: '33', price: 530000, style: 'casual', views: 19, img: 'https://images.unsplash.com/photo-1541099649105-f69ad21f3246?w=600&auto=format&fit=crop&q=80' },
-      { id: 12, title: 'Sport Jogger Qora', cat: 'Shim', brand: 'VIPBRAND', color: 'Qora', size: 'M', price: 420000, style: 'sport', views: 26, img: 'https://images.unsplash.com/photo-1552902865-b72c031ac5ea?w=600&auto=format&fit=crop&q=80' }
+    const IMG_POOL = {
+      'Ustki kiyim': [
+        'https://images.unsplash.com/photo-1591047139829-d91aecb6caea?w=600&auto=format&fit=crop&q=80',
+        'https://images.unsplash.com/photo-1617137968427-85924c800a22?w=600&auto=format&fit=crop&q=80',
+        'https://images.unsplash.com/photo-1556821840-3a63f95609a7?w=600&auto=format&fit=crop&q=80',
+        'https://images.unsplash.com/photo-1507679799987-c73779587ccf?w=600&auto=format&fit=crop&q=80',
+        'https://images.unsplash.com/photo-1551028719-00167b16eac5?w=600&auto=format&fit=crop&q=80',
+        'https://images.unsplash.com/photo-1520975954732-35dd22299614?w=600&auto=format&fit=crop&q=80',
+        'https://images.unsplash.com/photo-1578932750294-f5075e85f44a?w=600&auto=format&fit=crop&q=80',
+        'https://images.unsplash.com/photo-1620799140408-edc6dcb6d633?w=600&auto=format&fit=crop&q=80'
+      ],
+      'Shim': [
+        'https://images.unsplash.com/photo-1473966968600-fa801b869a1a?w=600&auto=format&fit=crop&q=80',
+        'https://images.unsplash.com/photo-1624378439575-d8705ad7ae80?w=600&auto=format&fit=crop&q=80',
+        'https://images.unsplash.com/photo-1541099649105-f69ad21f3246?w=600&auto=format&fit=crop&q=80',
+        'https://images.unsplash.com/photo-1552902865-b72c031ac5ea?w=600&auto=format&fit=crop&q=80',
+        'https://images.unsplash.com/photo-1506629082955-511b1aa562c8?w=600&auto=format&fit=crop&q=80',
+        'https://images.unsplash.com/photo-1594938298603-c8148c4dae35?w=600&auto=format&fit=crop&q=80'
+      ],
+      'Oyoq kiyim': [
+        'https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=600&auto=format&fit=crop&q=80',
+        'https://images.unsplash.com/photo-1614252235316-8c857d38b5f4?w=600&auto=format&fit=crop&q=80',
+        'https://images.unsplash.com/photo-1549298916-b41d501d3772?w=600&auto=format&fit=crop&q=80',
+        'https://images.unsplash.com/photo-1608231387042-66d1773070a5?w=600&auto=format&fit=crop&q=80',
+        'https://images.unsplash.com/photo-1560769629-975ec13e6d6d?w=600&auto=format&fit=crop&q=80',
+        'https://images.unsplash.com/photo-1525966222134-fcfa99b8ae77?w=600&auto=format&fit=crop&q=80'
+      ],
+      'Aksessuar': [
+        'https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=600&auto=format&fit=crop&q=80',
+        'https://images.unsplash.com/photo-1584917865442-de89df76afd3?w=600&auto=format&fit=crop&q=80',
+        'https://images.unsplash.com/photo-1572635196237-14b3f281503f?w=600&auto=format&fit=crop&q=80',
+        'https://images.unsplash.com/photo-1553062407-98eeb64c6a62?w=600&auto=format&fit=crop&q=80',
+        'https://images.unsplash.com/photo-1611652022419-a9419f74343d?w=600&auto=format&fit=crop&q=80',
+        'https://images.unsplash.com/photo-1627123424574-724758594e93?w=600&auto=format&fit=crop&q=80'
+      ]
+    };
+
+    const CLOTHING_TYPES = [
+      { cat: 'Ustki kiyim', names: ['Trench Palto', 'Kashemir Sviter', 'Bomber Kurtka', 'Blazer Kostyum', 'Hoodie', 'Oversize Ko‘ylak', 'Parka', 'Kardigan', 'Velvet Jaket', 'Denim Kurtka'], sizes: ['S','M','L','XL'] },
+      { cat: 'Shim', names: ['Klassik Shim', 'Chino Shim', 'Cargo Shim', 'Relaxed Jinsi', 'Jogger', 'Pleated Shim', 'Slim Shim', 'Linen Shim', 'Wide Trouser', 'Wool Pant'], sizes: ['30','31','32','33','34'] },
+      { cat: 'Oyoq kiyim', names: ['Runner Sneaker', 'Loafer', 'Derbi Tufli', 'Chelsea Botinka', 'Suede Krossovka', 'Slip-On', 'Trekking Boot', 'Monk Strap', 'Court Sneaker', 'Espadrille'], sizes: ['40','41','42','43','44'] },
+      { cat: 'Aksessuar', names: ['Charm Kamar', 'Kashmir Sharf', 'Kardholder', 'Crossbody Sumka', 'Quyosh Ko‘zoynagi', 'Klassik Soat', 'Beysbolka', 'Portmone', 'Galstuk', 'Rukzak'], sizes: ['ONE'] }
     ];
 
-    function buildCatalog100() {
-      const cats = ['Ustki kiyim', 'Shim', 'Oyoq kiyim', 'Aksessuar'];
-      const brands = ['VIPBRAND', 'On Cloud', 'Loro Piana', 'Zegna', 'One23 Studio'];
-      const colors = ['Qora', 'Oq', 'Bej', 'Kulrang', 'Jigarrang'];
-      const styles = ['classic', 'casual', 'sport'];
-      const sizesByCat = {
-        'Ustki kiyim': ['S', 'M', 'L', 'XL'],
-        'Shim': ['30', '31', '32', '33', '34'],
-        'Oyoq kiyim': ['40', '41', '42', '43', '44'],
-        'Aksessuar': ['ONE']
-      };
-      const namesByCat = {
-        'Ustki kiyim': ['Kashemir Palto', 'Yengil Kurtka', 'Slim Ko‘ylak', 'Merinos Sviter', 'Bomber'],
-        'Shim': ['Chino Shim', 'Klassik Shim', 'Cargo Shim', 'Jinsi Shim', 'Jogger'],
-        'Oyoq kiyim': ['Krossovka', 'Loafer', 'Derbi Tufli', 'Runner', 'Chelsea Botinka'],
-        'Aksessuar': ['Charm Kamar', 'Sharf', 'Kardholder', 'Beysbolka', 'Soat']
-      };
-      const imgsByCat = {
-        'Ustki kiyim': 'https://images.unsplash.com/photo-1591047139829-d91aecb6caea?w=600&auto=format&fit=crop&q=80',
-        'Shim': 'https://images.unsplash.com/photo-1473966968600-fa801b869a1a?w=600&auto=format&fit=crop&q=80',
-        'Oyoq kiyim': 'https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=600&auto=format&fit=crop&q=80',
-        'Aksessuar': 'https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=600&auto=format&fit=crop&q=80'
-      };
+    const BRANDS = ['VIPBRAND', 'One23 Studio', 'Loro Piana', 'On Cloud', 'Zegna', 'Massimo', 'Brunello', 'COS', 'Arket', 'Acne'];
+    const COLORS = ['Qora', 'Oq', 'Bej', 'Kulrang', 'Jigarrang', 'Zaytun', 'To‘q ko‘k', 'Bordo'];
+    const STYLES = ['classic', 'casual', 'sport'];
 
-      const list = [...BASE_PRODUCTS];
-      let nextId = 100;
-      while (list.length < 100) {
-        const i = list.length;
-        const cat = cats[i % cats.length];
-        const brand = brands[i % brands.length];
-        const color = colors[i % colors.length];
-        const style = styles[i % styles.length];
-        const sizes = sizesByCat[cat];
-        const size = sizes[i % sizes.length];
-        const baseName = namesByCat[cat][i % namesByCat[cat].length];
-        const price = (450 + ((i * 135) % 1800)) * 1000;
-        list.push({
-          id: nextId++,
-          title: `${baseName} #${i + 1}`,
-          cat,
+    function createUnique100Clothes(imgPool) {
+      const items = [];
+      let id = 1;
+
+      for (let i = 0; i < 100; i++) {
+        const group = CLOTHING_TYPES[i % CLOTHING_TYPES.length];
+        const name = group.names[Math.floor(i / CLOTHING_TYPES.length) % group.names.length];
+        const brand = BRANDS[(i * 3 + 1) % BRANDS.length];
+        const color = COLORS[(i * 5 + 2) % COLORS.length];
+        const size = group.sizes[i % group.sizes.length];
+        const style = STYLES[(i * 7) % STYLES.length];
+        const price = (420 + ((i * 137) % 2100)) * 1000;
+
+        const catImgs = imgPool[group.cat] || [];
+        const baseImg = catImgs[i % catImgs.length] || '';
+        const img = baseImg ? `${baseImg}${baseImg.includes('?') ? '&' : '?'}item=${id}` : '';
+
+        items.push({
+          id,
+          title: `${brand} ${name} #${String(id).padStart(3, '0')}`,
+          cat: group.cat,
           brand,
           color,
           size,
           price,
           style,
-          views: 5 + ((i * 7) % 60),
-          img: imgsByCat[cat]
+          views: 10 + ((i * 11) % 85),
+          img
         });
+        id++;
       }
-      return list;
+      return items;
     }
 
-    let products = JSON.parse(localStorage.getItem(STORAGE_KEY_PRODUCTS) || 'null') || buildCatalog100();
+    let products = JSON.parse(localStorage.getItem(STORAGE_KEY_PRODUCTS) || 'null') || createUnique100Clothes(IMG_POOL);
     let events = JSON.parse(localStorage.getItem('vip_e') || '[]');
     let orders = JSON.parse(localStorage.getItem('vip_o') || '[]');
     let cart = [], activeCat = 'Barchasi', taps = 0, lastOutfit = [];
@@ -379,7 +394,7 @@
     }
     function renderCatalog() {
       const q = document.getElementById('searchInput').value.trim().toLowerCase();
-      const list = products.filter(p => (activeCat==='Barchasi'||p.cat===activeCat) && (!q||`${p.title} ${p.brand} ${p.color}`.toLowerCase().includes(q)));
+      const list = products.filter(p => (activeCat==='Barchasi'||p.cat===activeCat) && (!q||`${p.title} ${p.brand} ${p.color} ${p.cat} ${p.size}`.toLowerCase().includes(q)));
       document.getElementById('homeGrid').innerHTML = products.slice(0, 8).map(cardHTML).join('');
       document.getElementById('catalogGrid').innerHTML = list.map(cardHTML).join('');
     }
@@ -460,7 +475,7 @@
 
     window.addItem = () => {
       const title = document.getElementById('npTitle').value.trim(); if(!title) return;
-      products.unshift({ id:Date.now(), title, cat:document.getElementById('npCat').value||'Oyoq kiyim', brand:document.getElementById('npBrand').value||'VIPBRAND', color:document.getElementById('npColor').value||'Oq', size:document.getElementById('npSize').value||'42', price:Number(document.getElementById('npPrice').value)||500000, style:'casual', views:1, img:'https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=600&auto=format&fit=crop&q=80' });
+      products.unshift({ id:Date.now(), title, cat:document.getElementById('npCat').value||'Oyoq kiyim', brand:document.getElementById('npBrand').value||'VIPBRAND', color:document.getElementById('npColor').value||'Oq', size:document.getElementById('npSize').value||'42', price:Number(document.getElementById('npPrice').value)||500000, style:'casual', views:1, img:IMG_POOL['Oyoq kiyim'][0] });
       save(); renderChips(); renderCatalog(); renderAdmin(); toast('Qo‘shildi');
     };
     window.secretTap = () => { taps++; if(taps>=5){ taps=0; document.getElementById('ownerModal').classList.add('open'); } };

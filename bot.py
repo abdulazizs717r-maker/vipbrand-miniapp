@@ -17,11 +17,11 @@ logging.basicConfig(level=logging.INFO)
 BOT_TOKEN = os.getenv("BOT_TOKEN", "")
 SHOP_URL = os.getenv(
     "SHOP_URL",
-    "https://abdulazizs717r-maker.github.io/vipbrand-miniapp/?v=6",
+    "https://abdulazizs717r-maker.github.io/vipbrand-miniapp/?v=7",
 )
 ADMIN_URL = os.getenv(
     "ADMIN_URL",
-    "https://abdulazizs717r-maker.github.io/vipbrand-miniapp/?v=6&admin=1",
+    "https://abdulazizs717r-maker.github.io/vipbrand-miniapp/?v=7&admin=1",
 )
 
 # 1-PAROL: Botdagi /admin (zakaz/kontakt/lokatsiya + store -> Store Admin)
