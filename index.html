@@ -3,87 +3,157 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>VIPBRAND UZ — Editorial Ivory & Obsidian Glass</title>
+  <title>VIPBRAND UZ — Boutique & Obsidian Glass</title>
   <script src="https://telegram.org/js/telegram-web-app.js"></script>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
   <style>
     :root {
-      --ivory: #FAF7F2; --ivory-2: #F1ECE2; --ink: #141416; --muted: #6A665E;
-      --gold: #C6A15B; --gold-deep: #96722E; --line: #E6DEC8; --danger: #D9383A;
+      --ivory: #FAF7F2; --ivory-2: #F1ECE2; --card: #FFFFFF;
+      --ink: #141416; --muted: #6A665E; --gold: #C6A15B; --gold-deep: #8C6827;
+      --line: #E6DEC8; --danger: #E04F54; --ok: #22C55E;
       --safe: env(safe-area-inset-bottom, 0px);
     }
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; -webkit-tap-highlight-color: transparent; }
-    body { background: var(--ivory); color: var(--ink); padding-bottom: calc(82px + var(--safe)); }
-    .header { position: sticky; top: 0; z-index: 60; background: rgba(250,247,242,0.95); backdrop-filter: blur(12px); border-bottom: 1px solid var(--line); padding: 12px 16px; }
-    .brand-title { font-size: 17px; font-weight: 900; letter-spacing: 0.8px; }
-    .brand-sub { font-size: 10px; color: var(--gold-deep); font-weight: 700; text-transform: uppercase; margin-bottom: 8px; }
-    .search input { width: 100%; background: #FFF; border: 1px solid var(--line); border-radius: 12px; padding: 10px 14px; font-size: 13px; outline: none; }
+    body { background: var(--ivory); color: var(--ink); padding-bottom: calc(86px + var(--safe)); }
+
+    .header { position: sticky; top: 0; z-index: 60; background: rgba(250,247,242,0.92); backdrop-filter: blur(14px); border-bottom: 1px solid var(--line); padding: 12px 16px; }
+    .brand-row { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
+    .brand-title { font-size: 18px; font-weight: 900; letter-spacing: 1px; }
+    .brand-badge { font-size: 10px; font-weight: 800; color: var(--gold-deep); background: #F5EEDB; border: 1px solid var(--line); padding: 3px 9px; border-radius: 999px; }
+    .search input { width: 100%; background: #FFF; border: 1px solid var(--line); border-radius: 13px; padding: 10px 14px; font-size: 13px; outline: none; }
+
     .screen { display: none; padding: 14px 16px 24px; }
-    .screen.active { display: block; }
-    .hero { background: #141416; color: #FFF; border-radius: 20px; padding: 18px; border: 1px solid rgba(198,161,91,0.55); margin-bottom: 14px; }
-    .hero small { color: var(--gold); font-size: 10px; font-weight: 800; letter-spacing: 1.2px; text-transform: uppercase; }
-    .hero h2 { font-size: 20px; margin: 4px 0 6px; }
-    .hero p { font-size: 12px; color: #D5D0C5; }
+    .screen.active { display: block; animation: fade .2s ease; }
+    @keyframes fade { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+
+    .hero { background: radial-gradient(circle at top right, rgba(198,161,91,0.22), transparent 55%), linear-gradient(135deg, #121316, #221E17); color: #FFF; border-radius: 24px; padding: 22px 18px; border: 1px solid rgba(198,161,91,0.55); margin-bottom: 14px; }
+    .hero small { color: var(--gold); font-size: 10px; font-weight: 800; letter-spacing: 1.5px; text-transform: uppercase; }
+    .hero h2 { font-size: 22px; margin: 6px 0; line-height: 1.2; }
+    .hero p { font-size: 12px; color: #D7D2C7; margin-bottom: 14px; }
+    .hero-actions { display: flex; gap: 8px; }
+
+    .section-head { display: flex; justify-content: space-between; align-items: center; margin: 14px 0 10px; }
+    .section-head h3 { font-size: 15px; font-weight: 900; }
+    .section-head button { background: none; border: none; color: var(--gold-deep); font-size: 12px; font-weight: 800; cursor: pointer; }
+
     .chips { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 10px; }
+    .chips::-webkit-scrollbar { display: none; }
     .chip { border: 1px solid var(--line); background: #FFF; color: var(--ink); padding: 7px 14px; border-radius: 999px; font-size: 12px; font-weight: 700; white-space: nowrap; cursor: pointer; }
     .chip.active { background: var(--ink); color: var(--gold); border-color: var(--ink); }
+
     .grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
-    .card { background: #FFF; border: 1px solid var(--line); border-radius: 18px; overflow: hidden; display: flex; flex-direction: column; }
-    .thumb { aspect-ratio: 4/5; background: var(--ivory-2); cursor: pointer; }
+    .card { background: var(--card); border: 1px solid var(--line); border-radius: 18px; overflow: hidden; display: flex; flex-direction: column; box-shadow: 0 6px 18px rgba(20,20,22,0.04); }
+    .thumb { aspect-ratio: 4/5; background: var(--ivory-2); cursor: pointer; position: relative; }
     .thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
-    .card-body { padding: 10px 12px 12px; display: flex; flex-direction: column; gap: 5px; flex: 1; }
+    .thumb .tag { position: absolute; top: 8px; left: 8px; background: rgba(18,19,22,0.82); color: var(--gold); font-size: 9px; font-weight: 800; padding: 3px 8px; border-radius: 99px; }
+    .card-body { padding: 10px 12px 12px; display: flex; flex-direction: column; gap: 4px; flex: 1; }
     .cat { font-size: 10px; font-weight: 800; color: var(--gold-deep); text-transform: uppercase; }
     .p-title { font-size: 13px; font-weight: 800; }
     .price { font-size: 13px; font-weight: 900; margin-top: auto; }
-    .btn { border: none; border-radius: 11px; padding: 9px 11px; font-size: 12px; font-weight: 800; cursor: pointer; background: var(--ink); color: #FFF; }
-    .btn.gold { background: linear-gradient(135deg, #E2C27D, #B48B3E); color: #141416; }
-    .btn.ghost-dark { background: transparent; color: #FFF; border: 1px solid rgba(198,161,91,0.35); }
-    .btn.danger { background: rgba(217,56,58,0.16); color: #F87171; border: 1px solid rgba(217,56,58,0.4); }
-    .panel { background: #FFF; border: 1px solid var(--line); border-radius: 18px; padding: 14px; margin-bottom: 12px; }
-    .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
-    .field { margin-bottom: 8px; }
-    .field label { display: block; font-size: 11px; font-weight: 700; margin-bottom: 3px; color: var(--muted); }
-    .field input, .field select { width: 100%; border: 1px solid var(--line); border-radius: 10px; padding: 9px 10px; font-size: 12px; background: var(--ivory); color: var(--ink); }
 
-    .obsidian-glass { background: linear-gradient(160deg, rgba(16,18,24,0.97), rgba(27,30,40,0.94)); color: #F4F5F8; border: 1px solid rgba(198,161,91,0.48); border-radius: 22px; padding: 16px; margin-bottom: 12px; }
-    .og-kpi-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin: 10px 0; }
-    .og-kpi { background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.1); border-radius: 14px; padding: 11px; }
+    .btn { border: none; border-radius: 12px; padding: 10px 12px; font-size: 12px; font-weight: 800; cursor: pointer; background: var(--ink); color: #FFF; }
+    .btn.gold { background: linear-gradient(135deg, #E5C682, #B38A3C); color: #141416; }
+    .btn.ghost-dark { background: rgba(255,255,255,0.06); color: #FFF; border: 1px solid rgba(198,161,91,0.4); }
+    .btn.danger { background: rgba(224,79,84,0.16); color: #FF7B80; border: 1px solid rgba(224,79,84,0.4); }
+
+    .panel { background: #FFF; border: 1px solid var(--line); border-radius: 20px; padding: 14px; margin-bottom: 12px; box-shadow: 0 5px 15px rgba(20,20,22,0.03); }
+    .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .field { margin-bottom: 9px; }
+    .field label { display: block; font-size: 11px; font-weight: 700; margin-bottom: 4px; color: var(--muted); }
+    .field input, .field select { width: 100%; border: 1px solid var(--line); border-radius: 11px; padding: 9px 11px; font-size: 12px; background: var(--ivory); color: var(--ink); }
+
+    .outfit-card { display: flex; gap: 10px; align-items: center; padding: 8px 0; border-bottom: 1px solid var(--line); }
+    .outfit-card:last-child { border-bottom: none; }
+    .outfit-card img { width: 56px; height: 68px; object-fit: cover; border-radius: 12px; background: var(--ivory-2); }
+
+    .profile-hero { display: flex; align-items: center; gap: 12px; }
+    .avatar { width: 54px; height: 54px; border-radius: 50%; background: linear-gradient(135deg, #141416, #3C3222); color: var(--gold); display: flex; align-items: center; justify-content: center; font-size: 20px; font-weight: 900; border: 2px solid var(--gold); flex-shrink: 0; }
+    .p-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 12px; }
+    .p-stat { background: var(--ivory); border: 1px solid var(--line); border-radius: 14px; padding: 10px 6px; text-align: center; }
+    .p-stat strong { display: block; font-size: 15px; font-weight: 900; }
+    .p-stat small { font-size: 10px; color: var(--muted); }
+    .menu-row { display: flex; justify-content: space-between; align-items: center; padding: 11px 0; border-bottom: 1px solid var(--line); font-size: 13px; font-weight: 700; cursor: pointer; }
+    .menu-row:last-child { border-bottom: none; }
+
+    /* OBSIDIAN GLASS ADMIN */
+    .obsidian-glass {
+      background: radial-gradient(circle at top right, rgba(198,161,91,0.16), transparent 48%), linear-gradient(165deg, #0E1015, #181B24 55%, #11131A);
+      color: #F4F5F8; border: 1px solid rgba(198,161,91,0.52); border-radius: 24px; padding: 16px; margin-bottom: 12px;
+      box-shadow: 0 18px 40px rgba(0,0,0,0.28);
+    }
+    .og-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
+    .og-sub { font-size: 10px; color: var(--gold); font-weight: 800; letter-spacing: 1.4px; text-transform: uppercase; }
+    .og-kpi-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 9px; margin-bottom: 12px; }
+    .og-kpi { background: rgba(255,255,255,0.045); border: 1px solid rgba(255,255,255,0.1); border-radius: 16px; padding: 12px; }
     .og-kpi small { font-size: 10px; color: #A6ADBC; text-transform: uppercase; display: block; }
-    .og-kpi strong { font-size: 14px; margin-top: 3px; display: block; }
-    .og-box { background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.09); border-radius: 14px; padding: 12px; margin-bottom: 10px; }
-    .og-row { display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 7px 0; border-bottom: 1px solid rgba(255,255,255,0.08); font-size: 12px; }
+    .og-kpi strong { font-size: 14px; margin-top: 4px; display: block; }
+    .og-kpi span { font-size: 11px; color: var(--ok); font-weight: 700; }
+    .og-box { background: rgba(255,255,255,0.035); border: 1px solid rgba(255,255,255,0.1); border-radius: 16px; padding: 12px; margin-bottom: 11px; }
+    .og-box h4 { font-size: 12px; font-weight: 800; color: var(--gold); margin-bottom: 8px; text-transform: uppercase; letter-spacing: 0.6px; }
+    .og-row { display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 8px 0; border-bottom: 1px solid rgba(255,255,255,0.08); font-size: 12px; }
     .og-row:last-child { border-bottom: none; }
+    .hourly-bars { display: grid; grid-template-columns: repeat(24, 1fr); gap: 2px; align-items: end; height: 64px; padding-top: 6px; }
+    .h-bar { background: linear-gradient(180deg, #E5C682, #8C6827); border-radius: 3px 3px 0 0; min-height: 3px; }
     .obsidian-glass input, .obsidian-glass select { background: rgba(255,255,255,0.07); color: #FFF; border-color: rgba(255,255,255,0.16); }
 
-    .modal { display: none; position: fixed; inset: 0; z-index: 220; background: rgba(0,0,0,0.72); align-items: center; justify-content: center; padding: 16px; }
+    .modal { display: none; position: fixed; inset: 0; z-index: 220; background: rgba(0,0,0,0.74); align-items: center; justify-content: center; padding: 16px; }
     .modal.open { display: flex; }
-    .nav { position: fixed; bottom: 0; left: 0; right: 0; height: calc(66px + var(--safe)); padding-bottom: var(--safe); background: #141416; border-top: 1px solid rgba(198,161,91,0.35); display: flex; z-index: 100; }
+
+    .nav { position: fixed; bottom: 0; left: 0; right: 0; height: calc(68px + var(--safe)); padding-bottom: var(--safe); background: #121316; border-top: 1px solid rgba(198,161,91,0.38); display: flex; z-index: 100; }
     .nav button { flex: 1; background: none; border: none; color: #9A9892; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; font-size: 10px; font-weight: 700; cursor: pointer; position: relative; }
+    .nav button i { font-size: 16px; }
     .nav button.active { color: var(--gold); }
-    .nav .dot { position: absolute; top: 6px; right: 22%; background: var(--danger); color: #FFF; font-size: 9px; padding: 1px 5px; border-radius: 99px; display: none; }
-    .toast { position: fixed; top: 16px; left: 50%; transform: translateX(-50%) translateY(-84px); background: #141416; color: #FFF; border: 1px solid rgba(198,161,91,0.55); padding: 10px 16px; border-radius: 999px; font-size: 12px; font-weight: 700; z-index: 300; transition: transform 0.25s ease; }
+    .nav .dot { position: absolute; top: 7px; right: 20%; background: var(--danger); color: #FFF; font-size: 9px; padding: 1px 5px; border-radius: 99px; display: none; }
+    .toast { position: fixed; top: 16px; left: 50%; transform: translateX(-50%) translateY(-84px); background: #121316; color: #FFF; border: 1px solid rgba(198,161,91,0.55); padding: 10px 16px; border-radius: 999px; font-size: 12px; font-weight: 700; z-index: 300; transition: transform 0.25s ease; }
     .toast.show { transform: translateX(-50%) translateY(0); }
   </style>
 </head>
 <body>
   <header class="header">
-    <div class="brand-title">VIPBRAND UZ</div>
-    <div class="brand-sub">Editorial Ivory • Private Store</div>
+    <div class="brand-row">
+      <div class="brand-title">VIPBRAND UZ</div>
+      <div class="brand-badge">EDITORIAL IVORY</div>
+    </div>
     <div class="search"><input id="searchInput" type="text" placeholder="Model, brend yoki rang qidiring..." oninput="renderCatalog()" /></div>
   </header>
 
   <section id="tab-home" class="screen active">
     <div class="hero">
       <small>VIP Capsule 2026/27</small>
-      <h2>Editorial Ivory Boutique</h2>
-      <p>Katalog, zakazlar va 2-parolli Obsidian Glass analitika paneli.</p>
+      <h2>O‘zingizga mos uslubni tanlang</h2>
+      <p>Kiyimlarni ko‘ring, AI Stylist orqali tayyor obraz yig‘ing va buyurtma bering.</p>
+      <div class="hero-actions">
+        <button class="btn gold" onclick="switchTab('ai')"><i class="fa-solid fa-wand-magic-sparkles"></i> AI Kiyim Tanlash</button>
+        <button class="btn ghost-dark" onclick="switchTab('catalog')">Katalog</button>
+      </div>
     </div>
+    <div class="section-head"><h3>Tanlangan modellar</h3><button onclick="switchTab('catalog')">Barchasi →</button></div>
     <div id="homeGrid" class="grid"></div>
   </section>
 
   <section id="tab-catalog" class="screen">
     <div class="chips" id="chipsBar"></div>
     <div id="catalogGrid" class="grid"></div>
+  </section>
+
+  <section id="tab-ai" class="screen">
+    <div class="hero" style="padding:18px;">
+      <small>AI Stylist</small>
+      <h2 style="font-size:20px;">Obraz yig‘ib beruvchi</h2>
+      <p style="margin-bottom:0;">Uslub va rangni tanlang — tayyor to‘plam tuzib beramiz.</p>
+    </div>
+    <div class="panel">
+      <div class="grid2">
+        <div class="field"><label>Uslub</label><select id="aiStyle"><option value="casual">Casual</option><option value="classic">Klassik</option><option value="sport">Sport</option></select></div>
+        <div class="field"><label>Rang</label><select id="aiColor"><option value="any">Farqi yo‘q</option><option value="Qora">Qora</option><option value="Oq">Oq</option><option value="Bej">Bej</option></select></div>
+      </div>
+      <button class="btn gold" style="width:100%;" onclick="generateOutfit()">Obraz tanlab ber</button>
+    </div>
+    <div class="panel" id="aiResultBox" style="display:none;">
+      <div style="display:flex;justify-content:space-between;margin-bottom:8px;"><b>Tavsiya etilgan obraz</b><b id="aiTotal" style="color:var(--gold-deep);"></b></div>
+      <div id="aiOutfitList"></div>
+      <button class="btn" style="width:100%;margin-top:10px;" onclick="addOutfitToCart()">Obrazni savatga qo‘shish</button>
+    </div>
   </section>
 
   <section id="tab-cart" class="screen">
@@ -100,35 +170,67 @@
       </div>
       <button class="btn gold" style="width:100%;" onclick="submitOrder()">Zakaz berish</button>
     </div>
-    <div class="panel" id="userOrdersList"></div>
+    <div class="panel"><h3 style="font-size:14px;font-weight:900;margin-bottom:8px;">Mening zakazlarim</h3><div id="userOrdersList"></div></div>
   </section>
 
   <section id="tab-profile" class="screen">
-    <div class="panel" onclick="secretTap()" style="cursor:pointer;display:flex;justify-content:space-between;align-items:center;">
-      <div>
-        <div style="font-weight:900;">VIP Profil & Owner Gate</div>
-        <div style="font-size:12px;color:var(--muted);">5 marta bosing — 2-parol (Owner/Dev) so‘raladi</div>
+    <div class="panel">
+      <div class="profile-hero">
+        <div class="avatar" id="profAvatar">V</div>
+        <div>
+          <div style="font-size:16px;font-weight:900;" id="profName">VIP Mijoz</div>
+          <div style="font-size:12px;color:var(--muted);" id="profSub">VIPBRAND a’zosi</div>
+        </div>
       </div>
-      <i class="fa-solid fa-lock" style="color:var(--gold-deep);"></i>
+      <div class="p-stats">
+        <div class="p-stat"><strong id="pStatOrders">0</strong><small>Zakazlar</small></div>
+        <div class="p-stat"><strong id="pStatCart">0</strong><small>Savatda</small></div>
+        <div class="p-stat"><strong>VIP</strong><small>Status</small></div>
+      </div>
+    </div>
+
+    <div class="panel">
+      <div class="menu-row" onclick="switchTab('cart')"><span><i class="fa-solid fa-box" style="color:var(--gold-deep);width:20px;"></i> Buyurtmalarim</span><i class="fa-solid fa-chevron-right" style="color:var(--muted);font-size:11px;"></i></div>
+      <div class="menu-row" onclick="switchTab('ai')"><span><i class="fa-solid fa-wand-magic-sparkles" style="color:var(--gold-deep);width:20px;"></i> AI Kiyim Tanlash</span><i class="fa-solid fa-chevron-right" style="color:var(--muted);font-size:11px;"></i></div>
+      <div class="menu-row" onclick="secretTap()"><span><i class="fa-solid fa-shield-halved" style="color:var(--gold-deep);width:20px;"></i> Store Owner Gate (2-parol)</span><span style="font-size:11px;color:var(--muted);">5x</span></div>
     </div>
 
     <div id="obsidianAdmin" class="obsidian-glass" style="display:none;">
-      <div style="display:flex;justify-content:space-between;align-items:center;">
-        <div style="font-weight:900;color:var(--gold);">OBSIDIAN GLASS ADMIN</div>
+      <div class="og-top">
+        <div>
+          <div class="og-sub">Obsidian Glass Executive</div>
+          <div style="font-size:16px;font-weight:900;">Store Admin Panel</div>
+        </div>
         <button class="btn ghost-dark" onclick="lockOwnerPanel()">Yopish</button>
       </div>
+
       <div class="og-kpi-grid">
-        <div class="og-kpi"><small>Oylik daromad</small><strong id="kMonth">0</strong></div>
-        <div class="og-kpi"><small>Yillik daromad</small><strong id="kYear">0</strong></div>
-        <div class="og-kpi"><small>Kirish / Zakaz</small><strong id="kTraffic">0 / 0</strong></div>
-        <div class="og-kpi"><small>Bekor qilingan</small><strong id="kCancel" style="color:#F87171;">0</strong></div>
+        <div class="og-kpi"><small>Oylik daromad</small><strong id="kMonth">0</strong><span id="kGrowth">+0%</span></div>
+        <div class="og-kpi"><small>Yillik daromad</small><strong id="kYear">0</strong><span id="kConv">0% conv</span></div>
+        <div class="og-kpi"><small>Kirish / Zakaz</small><strong id="kTraffic">0 / 0</strong><span>00–23 live</span></div>
+        <div class="og-kpi"><small>Bekor qilingan</small><strong id="kCancel" style="color:#FF7B80;">0</strong><span>cancel flow</span></div>
       </div>
-      <div class="og-box" id="variantStats"></div>
-      <div class="og-box" id="adminOrdersList"></div>
+
       <div class="og-box">
+        <h4>00–23 Soatlik Trafik</h4>
+        <div class="hourly-bars" id="hourlyBars"></div>
+      </div>
+
+      <div class="og-box">
+        <h4>Variantlar Statistikasi</h4>
+        <div id="variantStats"></div>
+      </div>
+
+      <div class="og-box">
+        <h4>Zakazlar Boshqaruvi</h4>
+        <div id="adminOrdersList"></div>
+      </div>
+
+      <div class="og-box">
+        <h4>Yangi Kiyim Qo‘shish</h4>
         <div class="grid2">
           <div class="field"><label>Nomi</label><input id="npTitle" placeholder="On Cloud 5" /></div>
-          <div class="field"><label>Turi</label><input id="npCat" value="Oyoq kiyim" /></div>
+          <div class="field"><label>Kategoriya</label><input id="npCat" value="Oyoq kiyim" /></div>
           <div class="field"><label>Brend</label><input id="npBrand" value="On Cloud" /></div>
           <div class="field"><label>Rang</label><input id="npColor" value="Oq" /></div>
           <div class="field"><label>Razmer</label><input id="npSize" value="42" /></div>
@@ -136,14 +238,20 @@
         </div>
         <button class="btn gold" style="width:100%;" onclick="addItem()">Katalogga qo‘shish</button>
       </div>
+
+      <div class="og-box">
+        <h4>Katalog Boshqaruvi</h4>
+        <div id="adminProductsList"></div>
+      </div>
     </div>
   </section>
 
   <div class="modal" id="ownerModal">
     <div class="obsidian-glass" style="width:100%;max-width:380px;margin:0;">
-      <h3 style="margin-bottom:6px;color:var(--gold);">2-PAROL • STORE ADMIN</h3>
-      <p style="font-size:12px;color:#A6ADBC;margin-bottom:10px;">Faqat siz va katta xo‘jayin uchun (<code>owner2027</code>)</p>
-      <div class="field"><input id="ownerPass" type="password" placeholder="2-parolni kiriting" /></div>
+      <div class="og-sub">Layer 2 Security</div>
+      <h3 style="margin:4px 0 6px;">2-Parol • Store Admin</h3>
+      <p style="font-size:12px;color:#A6ADBC;margin-bottom:10px;">Obsidian Glass panelni ochish uchun parolni kiriting.</p>
+      <div class="field"><input id="ownerPass" type="password" placeholder="owner2027" /></div>
       <div style="display:flex;gap:8px;">
         <button class="btn ghost-dark" style="flex:1;" onclick="closeOwnerModal()">Bekor</button>
         <button class="btn gold" style="flex:1;" onclick="unlockOwner()">Kirish</button>
@@ -154,6 +262,7 @@
   <nav class="nav">
     <button class="active" data-tab="home" onclick="switchTab('home')"><i class="fa-solid fa-house"></i><span>Do‘kon</span></button>
     <button data-tab="catalog" onclick="switchTab('catalog')"><i class="fa-solid fa-border-all"></i><span>Katalog</span></button>
+    <button data-tab="ai" onclick="switchTab('ai')"><i class="fa-solid fa-wand-magic-sparkles"></i><span>AI Stil</span></button>
     <button data-tab="cart" onclick="switchTab('cart')"><i class="fa-solid fa-bag-shopping"></i><span class="dot" id="cartDot">0</span><span>Savat</span></button>
     <button data-tab="profile" onclick="switchTab('profile')"><i class="fa-solid fa-user"></i><span>Profil</span></button>
   </nav>
@@ -166,18 +275,29 @@
     const now = new Date();
     const ym = d => `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}`;
 
+    const u = tg?.initDataUnsafe?.user;
+    if (u) {
+      const fullName = [u.first_name, u.last_name].filter(Boolean).join(' ') || 'VIP Mijoz';
+      document.getElementById('profName').textContent = fullName;
+      document.getElementById('profSub').textContent = u.username ? `@${u.username}` : 'VIPBRAND a’zosi';
+      document.getElementById('profAvatar').textContent = fullName[0].toUpperCase();
+      document.getElementById('cName').value = fullName;
+    }
+
     let products = JSON.parse(localStorage.getItem('vip_p') || 'null') || [
-      { id: 1, title: 'On Cloud 5 White', cat: 'Oyoq kiyim', brand: 'On Cloud', color: 'Oq', size: '42', price: 1350000, views: 24, img: 'https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=600&auto=format&fit=crop&q=80' },
-      { id: 2, title: 'VIP Trench Palto', cat: 'Ustki kiyim', brand: 'VIPBRAND', color: 'Qora', size: 'L', price: 1550000, views: 18, img: 'https://images.unsplash.com/photo-1591047139829-d91aecb6caea?w=600&auto=format&fit=crop&q=80' }
+      { id: 1, title: 'On Cloud 5 White', cat: 'Oyoq kiyim', brand: 'On Cloud', color: 'Oq', size: '42', price: 1350000, style: 'sport', views: 24, img: 'https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=600&auto=format&fit=crop&q=80' },
+      { id: 2, title: 'VIP Trench Palto', cat: 'Ustki kiyim', brand: 'VIPBRAND', color: 'Qora', size: 'L', price: 1550000, style: 'classic', views: 18, img: 'https://images.unsplash.com/photo-1591047139829-d91aecb6caea?w=600&auto=format&fit=crop&q=80' },
+      { id: 3, title: 'Bej Kashemir Sviter', cat: 'Ustki kiyim', brand: 'VIPBRAND', color: 'Bej', size: 'M', price: 780000, style: 'casual', views: 15, img: 'https://images.unsplash.com/photo-1617137968427-85924c800a22?w=600&auto=format&fit=crop&q=80' },
+      { id: 4, title: 'Klassik Qora Shim', cat: 'Shim', brand: 'VIPBRAND', color: 'Qora', size: '32', price: 620000, style: 'classic', views: 12, img: 'https://images.unsplash.com/photo-1473966968600-fa801b869a1a?w=600&auto=format&fit=crop&q=80' }
     ];
     let events = JSON.parse(localStorage.getItem('vip_e') || '[]');
     let orders = JSON.parse(localStorage.getItem('vip_o') || '[]');
-    let cart = [], activeCat = 'Barchasi', taps = 0;
+    let cart = [], activeCat = 'Barchasi', taps = 0, lastOutfit = [];
 
     const fmt = n => `${Number(n||0).toLocaleString('uz-UZ')} so‘m`;
     const toast = m => { const el = document.getElementById('toast'); el.textContent = m; el.classList.add('show'); clearTimeout(toast._t); toast._t = setTimeout(() => el.classList.remove('show'), 2000); };
     const save = () => { localStorage.setItem('vip_p', JSON.stringify(products)); localStorage.setItem('vip_e', JSON.stringify(events)); localStorage.setItem('vip_o', JSON.stringify(orders)); };
-    const pushEv = (type, extra={}) => { const d = new Date(); events.push({ type, month: ym(d), year: String(d.getFullYear()), amount: extra.amount||0, key: extra.key||'' }); save(); };
+    const pushEv = (type, extra={}) => { const d = new Date(); events.push({ type, hour: d.getHours(), month: ym(d), year: String(d.getFullYear()), amount: extra.amount||0, key: extra.key||'' }); save(); };
 
     function renderChips() {
       const cats = ['Barchasi', ...new Set(products.map(p => p.cat))];
@@ -186,7 +306,7 @@
     window.setCat = c => { activeCat = c; renderChips(); renderCatalog(); };
 
     function cardHTML(p) {
-      return `<article class="card"><div class="thumb" onclick="viewP(${p.id})"><img src="${p.img}" alt="${p.title}" /></div><div class="card-body"><div class="cat">${p.cat} • ${p.brand}</div><div class="p-title">${p.title}</div><div style="font-size:11px;color:var(--muted);">${p.color} • ${p.size}</div><div class="price">${fmt(p.price)}</div><button class="btn gold" style="margin-top:6px;" onclick="addCart(${p.id})">+ Savat</button></div></article>`;
+      return `<article class="card"><div class="thumb" onclick="viewP(${p.id})"><img src="${p.img}" alt="${p.title}" /><span class="tag">${p.color}</span></div><div class="card-body"><div class="cat">${p.cat} • ${p.brand}</div><div class="p-title">${p.title}</div><div style="font-size:11px;color:var(--muted);">Razmer: ${p.size}</div><div class="price">${fmt(p.price)}</div><button class="btn gold" style="margin-top:6px;" onclick="addCart(${p.id})">+ Savat</button></div></article>`;
     }
     function renderCatalog() {
       const q = document.getElementById('searchInput').value.trim().toLowerCase();
@@ -194,16 +314,33 @@
       document.getElementById('homeGrid').innerHTML = products.slice(0,4).map(cardHTML).join('');
       document.getElementById('catalogGrid').innerHTML = list.map(cardHTML).join('');
     }
+
+    window.generateOutfit = () => {
+      const style = document.getElementById('aiStyle').value;
+      const color = document.getElementById('aiColor').value;
+      lastOutfit = ['Ustki kiyim', 'Shim', 'Oyoq kiyim'].map(c => {
+        let pool = products.filter(p => p.cat === c);
+        if (color !== 'any' && pool.some(p => p.color === color)) pool = pool.filter(p => p.color === color);
+        if (pool.some(p => p.style === style)) pool = pool.filter(p => p.style === style);
+        return pool[0];
+      }).filter(Boolean);
+      if (!lastOutfit.length) return toast('Mos obraz topilmadi');
+      document.getElementById('aiTotal').textContent = fmt(lastOutfit.reduce((a,b)=>a+b.price,0));
+      document.getElementById('aiOutfitList').innerHTML = lastOutfit.map(p => `<div class="outfit-card"><img src="${p.img}" /><div style="flex:1;"><div style="font-weight:800;font-size:13px;">${p.title}</div><div style="font-size:11px;color:var(--muted);">${p.cat} • ${p.color} • ${p.size}</div></div><b>${fmt(p.price)}</b></div>`).join('');
+      document.getElementById('aiResultBox').style.display = 'block';
+    };
+    window.addOutfitToCart = () => { lastOutfit.forEach(p => { const ex = cart.find(x=>x.id===p.id); if(ex) ex.qty++; else cart.push({...p, qty:1}); }); renderCart(); toast('Obraz savatga qo‘shildi'); switchTab('cart'); };
     window.viewP = id => { const p = products.find(x=>x.id===id); if(p){ p.views++; pushEv('view_item',{key:`${p.cat} • ${p.brand} • ${p.color} • ${p.size}`}); renderAdmin(); } };
     window.addCart = id => { const p = products.find(x=>x.id===id); const ex = cart.find(x=>x.id===id); if(ex) ex.qty++; else cart.push({...p, qty:1}); renderCart(); toast(`${p.title} savatda`); };
 
     function renderCart() {
       const qty = cart.reduce((a,b)=>a+b.qty,0);
       const dot = document.getElementById('cartDot'); dot.textContent = qty; dot.style.display = qty?'block':'none';
+      document.getElementById('pStatCart').textContent = qty;
       const box = document.getElementById('cartBox'); const co = document.getElementById('checkoutBox');
-      if(!cart.length){ box.innerHTML = '<div style="text-align:center;color:var(--muted);">Savat bo‘sh</div>'; co.style.display='none'; return; }
+      if(!cart.length){ box.innerHTML = '<div style="text-align:center;color:var(--muted);padding:12px;">Savat bo‘sh</div>'; co.style.display='none'; return; }
       co.style.display='block';
-      box.innerHTML = cart.map(i=>`<div style="display:flex;justify-content:space-between;padding:5px 0;font-size:13px;"><span><b>${i.title}</b> × ${i.qty}</span><b>${fmt(i.price*i.qty)}</b></div>`).join('');
+      box.innerHTML = cart.map(i=>`<div style="display:flex;justify-content:space-between;padding:6px 0;font-size:13px;"><span><b>${i.title}</b> × ${i.qty}</span><b>${fmt(i.price*i.qty)}</b></div>`).join('');
     }
 
     window.submitOrder = () => {
@@ -220,47 +357,48 @@
       cart = []; save(); renderCart(); renderOrders(); renderAdmin(); toast(`${id} yuborildi`);
     };
 
-    window.cancelOrder = id => {
-      const o = orders.find(x=>x.id===id); if(!o||o.status==='cancelled') return;
-      o.status = 'cancelled'; pushEv('order_cancel',{amount:o.total}); save(); renderOrders(); renderAdmin();
-    };
+    window.cancelOrder = id => { const o = orders.find(x=>x.id===id); if(!o||o.status==='cancelled') return; o.status='cancelled'; pushEv('order_cancel',{amount:o.total}); save(); renderOrders(); renderAdmin(); };
+    window.deleteProduct = id => { products = products.filter(p=>p.id!==id); save(); renderChips(); renderCatalog(); renderAdmin(); toast('O‘chirildi'); };
 
     function renderOrders() {
-      document.getElementById('userOrdersList').innerHTML = orders.length ? orders.map(o=>`<div style="display:flex;justify-content:space-between;padding:6px 0;font-size:12px;"><span><b>${o.id}</b> • ${o.name} (${fmt(o.total)})</span>${o.status==='active'?`<button class="btn danger" style="padding:3px 8px;" onclick="cancelOrder('${o.id}')">Bekor</button>`:'<span>Bekor</span>'}</div>`).join('') : '<div style="font-size:12px;color:var(--muted);">Zakazlar yo‘q</div>';
-      document.getElementById('adminOrdersList').innerHTML = orders.length ? orders.map(o=>`<div class="og-row"><span><b>${o.id}</b> • ${o.phone}</span>${o.status==='active'?`<button class="btn danger" style="padding:3px 8px;" onclick="cancelOrder('${o.id}')">Cancel</button>`:'<span>CANCEL</span>'}</div>`).join('') : '<div style="font-size:12px;color:#A6ADBC;">Zakazlar yo‘q</div>';
+      document.getElementById('pStatOrders').textContent = orders.length;
+      document.getElementById('userOrdersList').innerHTML = orders.length ? orders.map(o=>`<div style="display:flex;justify-content:space-between;align-items:center;padding:6px 0;font-size:12px;"><span><b>${o.id}</b> • ${fmt(o.total)}</span>${o.status==='active'?`<button class="btn danger" style="padding:4px 8px;" onclick="cancelOrder('${o.id}')">Bekor</button>`:'<span style="color:var(--muted);">Bekor</span>'}</div>`).join('') : '<div style="font-size:12px;color:var(--muted);">Zakazlar yo‘q</div>';
+      document.getElementById('adminOrdersList').innerHTML = orders.length ? orders.map(o=>`<div class="og-row"><span><b>${o.id}</b> • ${o.phone} • ${fmt(o.total)}</span>${o.status==='active'?`<button class="btn danger" style="padding:3px 8px;" onclick="cancelOrder('${o.id}')">Cancel</button>`:'<span>CANCEL</span>'}</div>`).join('') : '<div style="font-size:12px;color:#A6ADBC;">Zakazlar yo‘q</div>';
     }
 
     function renderAdmin() {
       const views = events.filter(e=>e.type==='view_site').length;
       const ok = events.filter(e=>e.type==='order_ok');
       const cancels = events.filter(e=>e.type==='order_cancel').length;
-      const byMonth={}, byYear={}, byVar={};
+      const byMonth={}, byYear={}, byVar={}, hours=Array(24).fill(0);
       events.forEach(e=>{
+        if(typeof e.hour === 'number') hours[e.hour] = (hours[e.hour]||0) + 1;
         if(e.type==='order_ok'){
           byMonth[e.month]=(byMonth[e.month]||0)+e.amount;
           byYear[e.year]=(byYear[e.year]||0)+e.amount;
           if(e.key) byVar[e.key]=(byVar[e.key]||0)+1;
         }
       });
+      const maxH = Math.max(1, ...hours);
+      document.getElementById('hourlyBars').innerHTML = hours.map((v,h)=>`<div class="h-bar" title="${h}:00 — ${v}" style="height:${Math.max(8,Math.round(v/maxH*100))}%"></div>`).join('');
+      const conv = views ? ((ok.length/views)*100).toFixed(1) : '0.0';
       document.getElementById('kMonth').textContent = fmt(byMonth[ym(now)]||0);
       document.getElementById('kYear').textContent = fmt(byYear[String(now.getFullYear())]||0);
+      document.getElementById('kConv').textContent = `${conv}% conv`;
       document.getElementById('kTraffic').textContent = `${views} / ${ok.length}`;
       document.getElementById('kCancel').textContent = cancels;
-      document.getElementById('variantStats').innerHTML = Object.entries(byVar).map(([k,v])=>`<div class="og-row"><span>${k}</span><b>${v}</b></div>`).join('') || '<div style="font-size:12px;color:#A6ADBC;">Variant statistikasi hali yo‘q</div>';
+      document.getElementById('variantStats').innerHTML = Object.entries(byVar).map(([k,v])=>`<div class="og-row"><span>${k}</span><b>${v}</b></div>`).join('') || '<div style="font-size:12px;color:#A6ADBC;">Hali statistika yo‘q</div>';
+      document.getElementById('adminProductsList').innerHTML = products.map(p=>`<div class="og-row"><span><b>${p.title}</b> • ${fmt(p.price)}</span><button class="btn danger" style="padding:3px 8px;" onclick="deleteProduct(${p.id})">O‘chir</button></div>`).join('');
     }
 
     window.addItem = () => {
       const title = document.getElementById('npTitle').value.trim(); if(!title) return;
-      products.unshift({ id:Date.now(), title, cat:document.getElementById('npCat').value||'Oyoq kiyim', brand:document.getElementById('npBrand').value||'VIPBRAND', color:document.getElementById('npColor').value||'Oq', size:document.getElementById('npSize').value||'42', price:Number(document.getElementById('npPrice').value)||500000, views:1, img:'https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=600&auto=format&fit=crop&q=80' });
-      save(); renderChips(); renderCatalog(); toast('Qo‘shildi');
+      products.unshift({ id:Date.now(), title, cat:document.getElementById('npCat').value||'Oyoq kiyim', brand:document.getElementById('npBrand').value||'VIPBRAND', color:document.getElementById('npColor').value||'Oq', size:document.getElementById('npSize').value||'42', price:Number(document.getElementById('npPrice').value)||500000, style:'casual', views:1, img:'https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=600&auto=format&fit=crop&q=80' });
+      save(); renderChips(); renderCatalog(); renderAdmin(); toast('Qo‘shildi');
     };
-
     window.secretTap = () => { taps++; if(taps>=5){ taps=0; document.getElementById('ownerModal').classList.add('open'); } };
     window.closeOwnerModal = () => document.getElementById('ownerModal').classList.remove('open');
-    window.unlockOwner = () => {
-      if(document.getElementById('ownerPass').value !== STORE_OWNER_PASS) return toast('2-parol noto‘g‘ri');
-      closeOwnerModal(); document.getElementById('obsidianAdmin').style.display='block'; renderOrders(); renderAdmin();
-    };
+    window.unlockOwner = () => { if(document.getElementById('ownerPass').value!==STORE_OWNER_PASS) return toast('2-parol noto‘g‘ri'); closeOwnerModal(); document.getElementById('obsidianAdmin').style.display='block'; renderOrders(); renderAdmin(); };
     window.lockOwnerPanel = () => document.getElementById('obsidianAdmin').style.display='none';
     window.switchTab = t => { document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active')); document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.tab===t)); document.getElementById(`tab-${t}`).classList.add('active'); };
 
